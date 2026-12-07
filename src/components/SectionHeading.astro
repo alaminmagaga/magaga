@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  id?: string;
+  intro?: string;
+  link?: { href: string; label: string };
+  level?: 'h1' | 'h2';
+}
+const { title, id, intro, link, level = 'h2' } = Astro.props;
+const Tag = level;
+---
+<div class="section-head reveal">
+  <div>
+    <Tag id={id} class="heading-underline">{title}</Tag>
+    {intro && <p>{intro}</p>}
+  </div>
+  {link && (
+    <a href={link.href} class="link-arrow">{link.label} <Icon name="arrow-right" /></a>
+  )}
+</div>

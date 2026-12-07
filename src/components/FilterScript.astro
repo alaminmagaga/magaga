@@ -1,0 +1,48 @@
+---
+/**
+ * Client-side filtering + search for card grids. Markup contract:
+ *  [data-filter-root]          wrapper
+ *    [data-filter="Value"]     filter buttons (aria-pressed); "all" shows everything
+ *    [data-search-input]       optional search field
+ *    [data-filter-count]       optional live result count
+ *    [data-filter-item]        items with data-categories="A|B" and optional data-search
+ *    [data-filter-empty]       element shown when nothing matches
+ * Reads ?category= (or ?q=) from the URL so links can pre-select a filter.
+ */
+---
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const input = root.querySelector<HTMLInputElement>('[data-search-input]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-item]'));
+    const count = root.querySelector<HTMLElement>('[data-filter-count]');
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const noun = root.dataset.noun ?? 'items';
+    const params = new URLSearchParams(location.search);
+    let active = params.get('category') ?? 'all';
+    if (!buttons.some((b) => b.dataset.filter === active)) active = 'all';
+    if (input && params.get('q')) input.value = params.get('q')!;
+
+    const apply = () => {
+      const q = (input?.value ?? '').trim().toLowerCase();
+      let shown = 0;
+      items.forEach((el) => {
+        const cats = (el.dataset.categories ?? '').split('|');
+        const text = el.dataset.search ?? el.textContent?.toLowerCase() ?? '';
+        const ok = (active === 'all' || cats.includes(active)) && (!q || q.split(/\s+/).every((w) => text.includes(w)));
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === active)));
+      if (count) count.textContent = `${shown} ${shown === 1 ? noun.replace(/s$/, '') : noun}`;
+      if (empty) empty.hidden = shown !== 0;
+      const url = new URL(location.href);
+      active === 'all' ? url.searchParams.delete('category') : url.searchParams.set('category', active);
+      q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { active = b.dataset.filter!; apply(); }));
+    input?.addEventListener('input', apply);
+    apply();
+  });
+</script>

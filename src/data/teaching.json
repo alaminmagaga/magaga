@@ -1,0 +1,50 @@
+{
+  "intro": "I am passionate about making artificial intelligence, machine learning and emerging technologies accessible to learners from diverse backgrounds through practical education, mentorship and capacity-building initiatives.",
+  "stats": [
+    { "value": "500+", "label": "Young people trained in digital skills through YandyTech Community" },
+    { "value": "30+", "label": "Community women trained to produce biomass briquettes in Zaria" }
+  ],
+  "initiatives": [
+    { "title": "3MTT DeepTech Programme", "icon": "graduation-cap", "text": "Machine learning and data science instruction for the FMIST × DSN 3MTT DeepTech programme." },
+    { "title": "Click-On Kaduna Data Science Fellowship", "icon": "presentation", "text": "Co-instructing data science fellows through practical, project-based learning." },
+    { "title": "Technology to the Local", "icon": "map-pin", "text": "A community initiative bringing technology education closer to local communities." },
+    { "title": "Climate Change AI education", "icon": "cloud-sun", "text": "Contributing to Climate Change AI's education initiatives on machine learning for climate action." },
+    { "title": "SolutionLab Schools & Kids", "icon": "school", "text": "YandyTech SolutionLab's programme introducing young learners to technology and problem solving." },
+    { "title": "SheBuild AI community outreach", "icon": "users", "text": "Community outreach on AI literacy and digital inclusion with the SheBuild AI Fellowship." }
+  ],
+  "community": [
+    {
+      "id": "biomass-briquette-training",
+      "title": "Training community women to produce biomass briquettes",
+      "place": "Shika-Dam, Sabon Gari, Zaria",
+      "partners": "With the Break-Free from Plastic Awareness Initiative, supported by FollowTheMoney Kaduna State Chapter",
+      "text": [
+        "As CTO of YandyTech Community, I led sessions on producing biomass briquettes from farm waste for more than 30 community women.",
+        "Most households in the area cook with wood, charcoal and other polluting fuels. The training offered a cleaner, locally made alternative that reduces pollution and supports livelihoods."
+      ],
+      "photos": [
+        { "photo": "briquette-training-2", "alt": "Group photo of community women holding a banner at the biomass briquette training in Zaria" },
+        { "photo": "briquette-training-1", "alt": "Participants mixing farm waste by hand in a basin during the briquette training" },
+        { "photo": "briquette-training-3", "alt": "Alamin Musa Magaga demonstrating briquette production to community women" },
+        { "photo": "briquette-training-4", "alt": "Finished biomass briquettes drying on a mat" }
+      ]
+    },
+    {
+      "id": "gender-justice-training",
+      "title": "Gender justice training for classmates",
+      "place": "Bayero University Kano",
+      "partners": "As an executive member of the Gender Justice Coalition",
+      "text": [
+        "I ran training sessions for more than 20 members of my class on gender equality, giving them practical tools to recognise and challenge gender-based discrimination."
+      ],
+      "photos": [
+        { "photo": "gender-justice-training-1", "alt": "Alamin Musa Magaga presenting slides on a projector screen" },
+        { "photo": "gender-justice-training-2", "alt": "Students seated in a lecture room during the gender justice training" }
+      ]
+    }
+  ],
+  "resources": {
+    "_note": "Add training materials, notebooks and slide decks here as { title, type, url }. The section is hidden while empty.",
+    "items": []
+  }
+}

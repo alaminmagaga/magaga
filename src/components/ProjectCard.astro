@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import Vignette from './Vignette.astro';
+
+interface Props { entry: CollectionEntry<'projects'>; index?: number; headingLevel?: 'h2' | 'h3'; }
+const { entry, index = 0, headingLevel = 'h3' } = Astro.props;
+const d = entry.data;
+const href = `/projects/${entry.id}/`;
+const H = headingLevel;
+const external = d.links.live || d.links.repo;
+const statusKind = d.status === 'Live' ? 'live' : 'neutral';
+---
+<article class="card card--hover pcard" data-categories={d.categories.join('|')} data-era={d.era}>
+  <div class:list={['pcard__media', d.cover ? 'is-shot' : index % 2 ? 'is-grey' : 'is-peach']}>
+    {d.cover ? (
+      <Picture src={d.cover} alt={d.coverAlt ?? `Screenshot of ${d.title}`} widths={[400, 720]} sizes="(max-width: 640px) 100vw, 400px" formats={['avif', 'webp']} />
+    ) : (
+      <>
+        <Vignette kind="project" device={d.mockup.device} screen={d.mockup.screen} title={d.title} label={`Illustrative mockup of ${d.title}`} />
+        <span class="pcard__flag">Illustrative mockup</span>
+      </>
+    )}
+  </div>
+  <div class="pcard__body">
+    <div class="pcard__titlerow">
+      <H class="pcard__title"><a href={href} class="stretched">{d.title}</a></H>
+      {external && (
+        <a href={external} target="_blank" rel="noopener noreferrer" class="pcard__ext" aria-label={`Open ${d.title} (opens in new tab)`}><Icon name="external-link" size={18} /></a>
+      )}
+    </div>
+    <p class="pcard__tagline">{d.tagline}</p>
+    <p class="pcard__summary">{d.summary}</p>
+    {d.tags.length > 0 && <ul class="tags" aria-label="Technologies">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+    {(d.status || d.role || d.organisation) && (
+      <div class="pcard__meta">
+        {d.status && <span class:list={['badge', `badge--${statusKind}`]}>{d.status}</span>}
+        {d.role ? <span class="pcard__role"><Icon name="user-round" size={14} /> {d.role}</span> : d.organisation && <span class="pcard__role"><Icon name="building-2" size={14} /> {d.organisation}</span>}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .pcard { position: relative; display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+  .pcard__media { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .pcard__media.is-peach { background: var(--peach); }
+  .pcard__media.is-grey { background: var(--grey-panel); }
+  .pcard__media.is-shot { background: var(--grey-panel); }
+  .pcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s var(--ease); }
+  .pcard__media :global(.vignette) { transition: transform 0.5s var(--ease); }
+  .pcard:hover .pcard__media :global(img), .pcard:hover .pcard__media :global(.vignette) { transform: scale(1.04); }
+  .pcard__flag { position: absolute; right: 0.6rem; bottom: 0.55rem; font-size: 0.6875rem; font-weight: 600; color: var(--text-2); background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border); padding: 0.1rem 0.45rem; border-radius: 999px; }
+  .pcard__body { padding: 1.2rem 1.35rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .pcard__titlerow { display: flex; align-items: center; gap: 0.5rem; }
+  .pcard__title { font-size: 1.1rem; font-weight: 700; }
+  .pcard__title a:hover { color: var(--orange-700); }
+  .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .pcard__ext { position: relative; z-index: 2; color: var(--orange-700); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; }
+  .pcard__ext:hover { background: var(--peach); }
+  .pcard__tagline { font-size: 0.8rem; font-weight: 600; color: var(--orange-700); margin-top: -0.3rem; }
+  .pcard__summary { font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: auto; padding-top: 0.4rem; }
+  .pcard__role { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--muted); }
+</style>

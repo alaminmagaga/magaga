@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Gallery from '@/components/Gallery.astro';
+import SpeakingCard from '@/components/SpeakingCard.astro';
+import Icon from '@/components/Icon.astro';
+import speaking from '@/data/speaking.json';
+import { site } from '@/lib/site';
+
+const years = [...new Set(speaking.engagements.map((e) => e.year))].sort((a, b) => b - a);
+const events = speaking.engagements.map((e) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.event,
+  description: e.topic,
+  ...(e.location ? { location: { '@type': 'Place', name: e.location } } : {}),
+  performer: { '@id': new URL('/#person', Astro.site).toString() },
+}));
+---
+<BaseLayout title="Speaking & Conferences" description={`Talks, posters and panels by ${site.name}, including Deep Learning Indaba 2026, BUILD 2026 and GeoAI Africa 2026.`} jsonLd={events.slice(0, 4)}>
+  <PageHeader eyebrow="Speaking" title="Speaking & Conferences" lead="Research posters, presentations, panels and community talks on AI, climate, public health, AI infrastructure and civic technology." />
+
+  <section class="section section--flush talks-page">
+    <div class="container">
+      {years.map((y) => (
+        <section class="year" aria-labelledby={`y-${y}`}>
+          <h2 id={`y-${y}`} class="year__title">{y}</h2>
+          <div class="grid grid-2">
+            {speaking.engagements.filter((e) => e.year === y).map((e, i) => <SpeakingCard engagement={e} delay={i % 2} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><div><h2 class="heading-underline">Gallery</h2><p>Photos from talks and training sessions. Select a photo to enlarge it.</p></div></div>
+      <Gallery id="speaking" items={speaking.gallery} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container invite reveal">
+      <div>
+        <h2 class="invite__title">Invite me to speak</h2>
+        <p>I speak on applied AI, explainable machine learning, climate and health data science, AI infrastructure in Africa and civic technology.</p>
+      </div>
+      <a href="/contact/?subject=Speaking%20invitation" class="btn btn--primary">Send an invitation <Icon name="arrow-right" stroke={2.2} /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .talks-page { padding-bottom: var(--section); }
+  .year + .year { margin-top: 3rem; }
+  .year__title { font-size: 1.35rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+  .year__title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .invite { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); border-radius: var(--radius-lg); background: var(--peach); border: 1px solid #fbe1c9; }
+  .invite__title { font-size: 1.5rem; }
+  .invite p { margin-top: 0.4rem; max-width: 60ch; }
+</style>

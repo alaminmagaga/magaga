@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Gallery from '@/components/Gallery.astro';
+import Icon from '@/components/Icon.astro';
+import teaching from '@/data/teaching.json';
+import { site } from '@/lib/site';
+
+const resources = teaching.resources.items as { title: string; type: string; url: string }[];
+---
+<BaseLayout title="Teaching & Mentorship" description={`Teaching, mentorship and capacity building by ${site.name}: 3MTT DeepTech, Click-On Kaduna Data Science Fellowship, Climate Change AI education and community training.`}>
+  <PageHeader eyebrow="Teaching & Mentorship" title="Sharing Knowledge, Building Capacity" lead={teaching.intro}>
+    <ul class="stats" role="list">
+      {teaching.stats.map((s) => <li><span class="stats__v">{s.value}</span><span class="stats__l">{s.label}</span></li>)}
+    </ul>
+  </PageHeader>
+
+  <section class="section section--flush">
+    <div class="container">
+      <h2 class="sub">Programmes & initiatives</h2>
+      <div class="grid grid-3">
+        {teaching.initiatives.map((t, i) => (
+          <article class:list={['card init reveal', `reveal-delay-${i % 3}`]}>
+            <span class="icon-bubble init__icon"><Icon name={t.icon} size={22} /></span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {teaching.community.map((c, i) => (
+    <section class:list={['section', i % 2 === 0 && 'section--alt']} id={c.id} aria-labelledby={`${c.id}-h`}>
+      <div class="container community">
+        <div class="community__text reveal">
+          <p class="community__place"><Icon name="map-pin" size={16} /> {c.place}</p>
+          <h2 id={`${c.id}-h`} class="heading-underline community__title">{c.title}</h2>
+          <p class="community__partners">{c.partners}</p>
+          {c.text.map((p) => <p>{p}</p>)}
+        </div>
+        <Gallery id={c.id} items={c.photos} columns={2} />
+      </div>
+    </section>
+  ))}
+
+  {resources.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 class="sub">Teaching materials & notebooks</h2>
+        <ul class="res" role="list">
+          {resources.map((r) => <li class="card"><a href={r.url} target="_blank" rel="noopener noreferrer"><Icon name="notebook-pen" /> <span>{r.title}</span> <em>{r.type}</em></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container mentor reveal">
+      <div>
+        <h2 class="mentor__title">Training or mentorship request?</h2>
+        <p>I run practical sessions on machine learning, data science and AI literacy for programmes, schools and communities.</p>
+      </div>
+      <a href="/contact/?subject=Training%20or%20mentorship" class="btn btn--primary">Get in touch <Icon name="arrow-right" stroke={2.2} /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.75rem; }
+  .stats li { display: flex; flex-direction: column; max-width: 260px; }
+  .stats__v { font-family: var(--font-head); font-weight: 800; font-size: 2rem; color: var(--orange-600); letter-spacing: -0.02em; line-height: 1.1; }
+  .stats__l { font-size: 0.875rem; }
+  .sub { font-size: 1.35rem; margin-bottom: 1.25rem; }
+  .init { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .init__icon { width: 48px; height: 48px; margin-bottom: 0.25rem; }
+  .init h3 { font-size: 1.05rem; }
+  .init p { font-size: 0.9rem; }
+  .community { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
+  .community__place { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--orange-700); }
+  .community__title { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); margin-top: 0.5rem; }
+  .community__partners { font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+  .community__text p + p { margin-top: 0.85rem; }
+  .res { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .res a { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.2rem; color: var(--ink); }
+  .res em { margin-left: auto; font-style: normal; font-size: 0.8rem; color: var(--muted); }
+  .mentor { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); border-radius: var(--radius-lg); background: var(--peach); border: 1px solid #fbe1c9; }
+  .mentor__title { font-size: 1.5rem; }
+  .mentor p { margin-top: 0.4rem; max-width: 60ch; }
+  section:last-of-type .mentor { margin-bottom: var(--section); }
+  @media (max-width: 900px) { .community { grid-template-columns: 1fr; } }
+</style>

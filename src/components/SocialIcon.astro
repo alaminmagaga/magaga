@@ -1,0 +1,24 @@
+---
+/**
+ * Platform icons for profile links. Brand marks come from Simple Icons where
+ * available; LinkedIn is not in Simple Icons, so a plain "in" mark is drawn.
+ */
+import { brandPath } from '@/lib/icons';
+import Icon from './Icon.astro';
+
+interface Props { platform: string; size?: number; }
+const { platform, size = 20 } = Astro.props;
+const slugs: Record<string, string> = {
+  github: 'github', scholar: 'googlescholar', x: 'x', facebook: 'facebook', instagram: 'instagram', youtube: 'youtube',
+};
+const d = slugs[platform] ? brandPath(slugs[platform]) : null;
+---
+{platform === 'email' ? (
+  <Icon name="mail" size={size} />
+) : platform === 'linkedin' ? (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.2v6.3M7.5 7.4v.1M11 16.5v-6.3m0 2.6c0-1.6 1.1-2.8 2.6-2.8s2.4 1.1 2.4 2.7v3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+) : d ? (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={d} fill="currentColor" /></svg>
+) : (
+  <Icon name="link" size={size} />
+)}

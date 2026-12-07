@@ -1,0 +1,153 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Vignette from '@/components/Vignette.astro';
+import Icon from '@/components/Icon.astro';
+import { getProjects, related } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hasBody = !!entry.body?.trim();
+const recs = related(entry, all);
+const sections = [
+  { id: 'problem', title: 'Problem', text: d.problem },
+  { id: 'solution', title: 'Proposed solution', text: d.solution },
+  { id: 'users', title: 'Target users', text: d.users },
+  { id: 'contribution', title: 'My contribution', text: d.contribution },
+  { id: 'architecture', title: 'Technical architecture', text: d.architecture },
+  { id: 'process', title: 'Development process', text: d.process },
+  { id: 'impact', title: 'Results and impact', text: d.impact },
+].filter((s) => s.text);
+const thin = sections.length === 0 && d.features.length === 0 && !hasBody;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  creator: { '@id': new URL('/#person', Astro.site).toString() },
+  keywords: d.tags.join(', '),
+  url: new URL(`/projects/${entry.id}/`, Astro.site).toString(),
+  ...(d.links.live ? { sameAs: d.links.live } : {}),
+};
+---
+<BaseLayout title={`${d.title} — ${d.tagline}`} description={d.summary} jsonLd={[schema]}>
+  <PageHeader eyebrow={d.tagline} title={d.title} lead={d.summary} crumbs={[{ label: 'Projects', href: '/projects/' }]}>
+    <div class="head-meta">
+      {d.status && <span class:list={['badge', d.status === 'Live' ? 'badge--live' : 'badge--neutral']}>{d.status}</span>}
+      {d.era === 'earlier' && <span class="badge badge--neutral">Earlier work</span>}
+      {d.role && <span class="chip"><Icon name="user-round" /> {d.role}</span>}
+      {d.organisation && <span class="chip"><Icon name="building-2" /> {d.organisation}</span>}
+    </div>
+    {(d.links.live || d.links.repo) && (
+      <div class="head-actions">
+        {d.links.live && <a href={d.links.live} class="btn btn--primary" target="_blank" rel="noopener noreferrer">Visit {d.title} <Icon name="arrow-up-right" stroke={2.2} /></a>}
+        {d.links.repo && <a href={d.links.repo} class="btn btn--outline" target="_blank" rel="noopener noreferrer"><Icon name="folder-git-2" /> View on GitHub</a>}
+      </div>
+    )}
+  </PageHeader>
+
+  <section class="container pdetail">
+    <figure class="pdetail__media">
+      {d.cover ? (
+        <>
+          <Picture src={d.cover} alt={d.coverAlt ?? `Screenshot of ${d.title}`} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 1100px" formats={['avif', 'webp']} loading="eager" />
+          <figcaption>Screenshot of {d.title}.</figcaption>
+        </>
+      ) : (
+        <>
+          <div class="pdetail__mock"><Vignette kind="project" device={d.mockup.device} screen={d.mockup.screen} title={d.title} label={`Illustrative mockup of ${d.title}`} /></div>
+          <figcaption>Illustrative mockup, not a screenshot of the product. Real screenshots will be added.</figcaption>
+        </>
+      )}
+    </figure>
+
+    <div class="pdetail__grid">
+      <article>
+        {sections.map((s) => (
+          <section class="block" id={s.id}><h2>{s.title}</h2><p>{s.text}</p></section>
+        ))}
+        {d.features.length > 0 && (
+          <section class="block">
+            <h2>Key features</h2>
+            <ul class="features" role="list">{d.features.map((f) => <li><Icon name="check" size={18} stroke={2.2} /> {f}</li>)}</ul>
+          </section>
+        )}
+        {hasBody && <section class="block prose"><Content /></section>}
+        {d.screenshots.length > 0 && (
+          <section class="block">
+            <h2>Screenshots</h2>
+            <div class="shots">{d.screenshots.map((s) => <Picture src={s.src} alt={s.alt} widths={[480, 960]} sizes="(max-width: 700px) 100vw, 50vw" formats={['avif', 'webp']} />)}</div>
+          </section>
+        )}
+        {thin && (
+          <p class="thin-note"><Icon name="info" size={18} /> A fuller write-up of this project, with its architecture, development process and verified results, is on the way.</p>
+        )}
+      </article>
+      <aside class="card side">
+        <h2 class="side__title">Project details</h2>
+        <dl>
+          {d.status && <div><dt>Current status</dt><dd>{d.status}</dd></div>}
+          {d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
+          {d.organisation && <div><dt>Organisation</dt><dd>{d.organisation}</dd></div>}
+          {d.categories.length > 0 && <div><dt>Category</dt><dd>{d.categories.join(', ')}</dd></div>}
+          {(d.stack.length > 0 || d.tags.length > 0) && <div><dt>Technology</dt><dd><ul class="stack" role="list">{(d.stack.length ? d.stack : d.tags).map((t) => <li class="chip">{t}</li>)}</ul></dd></div>}
+        </dl>
+        {(d.links.live || d.links.repo) && (
+          <ul class="side__links" role="list">
+            {d.links.live && <li><a href={d.links.live} target="_blank" rel="noopener noreferrer" class="link">{new URL(d.links.live).hostname.replace(/^www\./, '')} <Icon name="arrow-up-right" size={14} /></a></li>}
+            {d.links.repo && <li><a href={d.links.repo} target="_blank" rel="noopener noreferrer" class="link">GitHub repository <Icon name="arrow-up-right" size={14} /></a></li>}
+          </ul>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {recs.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head"><div><h2 class="heading-underline">Related Projects</h2></div><a href="/projects/" class="link-arrow">View All Projects <Icon name="arrow-right" /></a></div>
+        <div class="grid grid-3">{recs.map((r, i) => <ProjectCard entry={r} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .head-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .head-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .pdetail { padding-bottom: var(--section); }
+  .pdetail__media { margin: 0 0 2.5rem; }
+  .pdetail__media :global(img) { border-radius: var(--radius-lg); border: 1px solid var(--border); width: 100%; }
+  .pdetail__mock { background: var(--peach); border: 1px solid #fbe1c9; border-radius: var(--radius-lg); aspect-ratio: 16 / 7; display: grid; place-items: center; padding: 1.5rem; }
+  .pdetail__mock :global(svg) { max-height: 100%; }
+  figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: 0.6rem; }
+  .pdetail__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: start; }
+  .block + .block { margin-top: 2rem; }
+  .block h2 { font-size: 1.3rem; margin-bottom: 0.65rem; }
+  .block p { max-width: 70ch; }
+  .features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem 1.25rem; }
+  .features li { display: flex; gap: 0.55rem; align-items: flex-start; color: var(--ink); font-size: 0.95rem; }
+  .features :global(svg) { color: var(--orange-700); flex: none; margin-top: 0.2rem; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .shots :global(img) { border-radius: var(--radius); border: 1px solid var(--border); }
+  .thin-note { display: flex; gap: 0.6rem; align-items: flex-start; padding: 1rem 1.2rem; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
+  .thin-note :global(svg) { flex: none; margin-top: 0.15rem; }
+  .side { padding: 1.4rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .side__title { font-size: 1.05rem; }
+  .side dl { display: grid; gap: 0.9rem; margin-top: 1rem; }
+  .side dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .side dd { margin: 0.2rem 0 0; color: var(--ink); font-size: 0.9rem; }
+  .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+  .side__links { list-style: none; padding: 1rem 0 0; margin-top: 1rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem; font-size: 0.9rem; }
+  .side__links a { display: inline-flex; align-items: center; gap: 0.3rem; }
+  @media (max-width: 960px) { .pdetail__grid { grid-template-columns: 1fr; } .side { position: static; } }
+  @media (max-width: 600px) { .shots { grid-template-columns: 1fr; } .pdetail__mock { aspect-ratio: 4 / 3; } }
+</style>

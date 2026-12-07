@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+interface Step { n: string; title: string; icon: string; text: string; }
+interface Props { steps: Step[]; }
+const { steps } = Astro.props;
+---
+<ol class="flow" role="list">
+  {steps.map((s, i) => (
+    <li class:list={['flow__step reveal', `reveal-delay-${i % 4}`]}>
+      <span class="flow__bubble"><Icon name={s.icon} size={28} /></span>
+      <span class="flow__n">{s.n}</span>
+      <h3 class="flow__title">{s.title}</h3>
+      <p class="flow__text">{s.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+  .flow__step { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .flow__step:not(:last-child)::after {
+    content: ''; position: absolute; top: 40px; left: calc(50% + 52px); width: calc(100% - 104px + 1.25rem); height: 2px;
+    background: repeating-linear-gradient(90deg, #f6c39b 0 8px, transparent 8px 14px);
+  }
+  .flow__bubble { width: 80px; height: 80px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; color: var(--ink); transition: transform 0.3s var(--ease), background-color 0.3s; }
+  .flow__step:hover .flow__bubble { transform: translateY(-3px); background: var(--peach-2); }
+  .flow__n { margin-top: 1rem; font-family: var(--font-head); font-weight: 800; font-size: 0.95rem; color: var(--orange-700); }
+  .flow__title { font-size: 1rem; margin-top: 0.15rem; position: relative; padding-bottom: 0.45rem; }
+  .flow__title::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 28px; height: 2px; margin-left: -14px; background: var(--orange); border-radius: 2px; }
+  .flow__text { font-size: 0.85rem; line-height: 1.55; margin-top: 0.55rem; max-width: 22ch; }
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: 1fr; gap: 0; }
+    .flow__step { display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto auto; column-gap: 1rem; text-align: left; align-items: start; padding-bottom: 1.5rem; }
+    .flow__bubble { width: 64px; height: 64px; grid-row: 1 / span 3; }
+    .flow__n { margin-top: 0.2rem; }
+    .flow__title::after { left: 0; margin-left: 0; }
+    .flow__text { max-width: none; }
+    .flow__step:not(:last-child)::after { top: 72px; left: 31px; width: 2px; height: calc(100% - 76px); background: repeating-linear-gradient(180deg, #f6c39b 0 8px, transparent 8px 14px); }
+  }
+</style>

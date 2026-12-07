@@ -1,0 +1,37 @@
+---
+import { brandPath } from '@/lib/icons';
+import Icon from './Icon.astro';
+
+interface Props { name: string; icon: string; href?: string; srSuffix?: string; }
+const { name, icon, href, srSuffix } = Astro.props;
+const isText = icon.startsWith('text:');
+const isLucide = icon.startsWith('lucide:');
+const d = !isText && !isLucide ? brandPath(icon) : null;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="tile" href={href}>
+  <span class="tile__icon" aria-hidden="true">
+    {isText ? (
+      <span class="tile__mono">{icon.slice(5)}</span>
+    ) : isLucide ? (
+      <Icon name={icon.slice(7)} size={30} stroke={1.6} />
+    ) : d ? (
+      <svg viewBox="0 0 24 24" width="30" height="30"><path d={d} fill="currentColor" /></svg>
+    ) : (
+      <span class="tile__mono">{name.slice(0, 2)}</span>
+    )}
+  </span>
+  <span class="tile__name">{name}{srSuffix && <span class="sr-only"> {srSuffix}</span>}</span>
+</Tag>
+
+<style>
+  .tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; text-align: center;
+    min-height: 112px; padding: 1rem 0.5rem 0.85rem; border-radius: var(--radius); border: 1px solid #efe7de; background: #fffcf9;
+    color: var(--ink); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+  }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #f3d9c1; }
+  .tile__icon { height: 34px; display: grid; place-items: center; color: var(--ink); }
+  .tile__mono { display: grid; place-items: center; min-width: 32px; height: 30px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 4px; font-family: var(--font-head); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.02em; }
+  .tile__name { font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+</style>

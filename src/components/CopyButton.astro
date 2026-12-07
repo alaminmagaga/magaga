@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+interface Props { target: string; label?: string; }
+const { target, label = 'Copy' } = Astro.props;
+---
+<button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy={target} data-label={label}>
+  <Icon name="copy" size={16} /> <span>{label}</span>
+</button>
+<span class="sr-only" aria-live="polite" data-copy-status={target}></span>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.copy!;
+      const text = document.getElementById(id)?.textContent?.trim() ?? '';
+      const status = document.querySelector<HTMLElement>(`[data-copy-status="${id}"]`);
+      const label = btn.querySelector('span')!;
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'Copied';
+        if (status) status.textContent = 'Copied to clipboard';
+      } catch {
+        label.textContent = 'Press Ctrl+C to copy';
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById(id)!);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      setTimeout(() => { label.textContent = btn.dataset.label ?? 'Copy'; if (status) status.textContent = ''; }, 2200);
+    });
+  });
+</script>

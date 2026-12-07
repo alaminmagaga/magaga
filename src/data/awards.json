@@ -1,0 +1,22 @@
+{
+  "_note": "Only verified recognition. Add 'logo' (an image in src/assets/logos) when you have the official organisation logo.",
+  "recognition": [
+    { "title": "Research Grant", "organisation": "Nigeria Youth Futures Fund (NYFF)", "icon": "award", "text": "Grant support for research on internet shutdowns, elections, protests and democratic resilience in West Africa.", "link": "/research/internet-shutdowns-west-africa/" },
+    { "title": "Selected Innovator", "organisation": "Young Innovators Challenge", "icon": "lightbulb", "text": "Selected for the Young Innovators Challenge." },
+    { "title": "Shortlisted", "organisation": "AI & Democracy Forum Sandbox", "icon": "landmark", "text": "Shortlisted for the AI & Democracy Forum Sandbox." }
+  ],
+  "affiliations": [
+    { "title": "Core Team Member", "organisation": "Climate Change AI", "icon": "cloud-sun" },
+    { "title": "Chapter Lead (former)", "organisation": "Omdena, Kano Chapter", "icon": "users" },
+    { "title": "Tech & Innovation Lead", "organisation": "Nest Africa AI Innovation Lab", "icon": "rocket" },
+    { "title": "Executive Member", "organisation": "Gender Justice Coalition", "icon": "scale" }
+  ],
+  "ambassadorships": [
+    "AngelHack Ambassador",
+    "AMLD Africa Ambassador",
+    "Zindi Campus Ambassador",
+    "Youth Opportunities Country Ambassador",
+    "Theirworld Ambassador",
+    "Paragone Student Ambassador"
+  ]
+}

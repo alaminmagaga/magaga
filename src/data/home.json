@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "greeting": "Hi, I'm",
+    "description": [
+      "I develop intelligent systems and conduct interdisciplinary research at the intersection of artificial intelligence, climate change, public health, geospatial science and sustainable development.",
+      "My work focuses on transforming data and emerging technologies into practical, evidence-driven solutions for complex societal challenges, particularly across Africa."
+    ]
+  },
+  "highlights": [
+    { "value": "5+", "unit": "Years", "label": "Professional and technical experience", "icon": "briefcase-business" },
+    { "value": "50+", "unit": "Countries", "label": "Represented in past international open-source collaborations", "icon": "globe" },
+    { "value": "6", "unit": "Research Areas", "label": "Interdisciplinary research and innovation", "icon": "microscope" }
+  ],
+  "about": {
+    "short": [
+      "I am a Nigeria-based ML Engineer, applied AI researcher, civic technologist and technology innovation leader working at the intersection of artificial intelligence, scientific research and sustainable development.",
+      "As Director of SolutionLab at YandyTech Community, I lead interdisciplinary research, technology development and innovation initiatives that translate scientific knowledge into practical solutions."
+    ],
+    "full": [
+      "I am a Nigeria-based ML Engineer, applied AI researcher, civic technologist and technology innovation leader working at the intersection of artificial intelligence, scientific research and sustainable development.",
+      "My professional experience spans machine learning engineering, data science, software development, research, technical education and digital innovation.",
+      "As Director of SolutionLab at YandyTech Community, I lead interdisciplinary research, technology development and innovation initiatives that translate scientific knowledge into practical solutions.",
+      "I also contribute to international research and education ecosystems through Climate Change AI, Nest Africa AI Innovation Lab and open-source technology collaborations.",
+      "My work is driven by scientific curiosity, responsible innovation and a commitment to developing technologies that create meaningful societal impact."
+    ]
+  },
+  "values": [
+    { "label": "Scientific Curiosity", "icon": "microscope" },
+    { "label": "Problem Solving", "icon": "lightbulb" },
+    { "label": "Evidence-Driven Research", "icon": "chart-line" },
+    { "label": "Responsible Innovation", "icon": "shield-check" },
+    { "label": "Continuous Learning", "icon": "book-open" },
+    { "label": "Collaboration", "icon": "users" }
+  ],
+  "researchAreas": {
+    "intro": "Exploring the intersection of artificial intelligence, scientific discovery and real-world development challenges.",
+    "items": [
+      { "title": "Machine Learning & Explainable AI", "icon": "brain-circuit", "filter": "Machine Learning", "text": "Developing predictive and interpretable machine learning systems with an emphasis on model evaluation, explainability and real-world applicability." },
+      { "title": "Climate Informatics", "icon": "cloud-sun", "filter": "Climate", "text": "Applying AI and statistical modelling to climate variability, adaptation, environmental risks and renewable energy." },
+      { "title": "Computational Public Health", "icon": "heart-pulse", "filter": "Public Health", "text": "Using machine learning and data science to investigate public health challenges, disease surveillance and health inequalities." },
+      { "title": "Geospatial Data Science", "icon": "globe", "filter": "Geospatial", "text": "Integrating Earth observation, satellite data, spatial analytics and machine learning." },
+      { "title": "Multilingual AI & NLP", "icon": "languages", "filter": "Machine Learning", "text": "Exploring language models, conversational AI, low-resource African languages and accessible AI systems." },
+      { "title": "Civic Technology & Computational Social Science", "icon": "landmark", "filter": "Civic Technology", "text": "Investigating how technology and data can strengthen governance, democratic resilience and civic participation." }
+    ]
+  },
+  "findings": [
+    { "value": "45,279", "label": "Children included in childhood malnutrition research", "context": "Nationally representative demographic and health survey records for children under five in Nigeria.", "research": "predicting-chronic-malnutrition-nigeria" },
+    { "value": "0.765", "label": "ROC-AUC achieved by CatBoost in childhood stunting prediction", "context": "Area under the ROC curve for the best-performing model. 0.5 is chance level and 1.0 is perfect discrimination.", "research": "predicting-chronic-malnutrition-nigeria" },
+    { "value": "1,800", "label": "Country-month observations analysed in internet shutdown research", "context": "15 West African countries observed monthly from 2016 to 2025.", "research": "internet-shutdowns-west-africa" },
+    { "value": "8.79×", "label": "Estimated higher odds of internet shutdowns within 30 days of national elections", "context": "An estimated odds ratio from the study's statistical model. It describes association, not causation.", "research": "internet-shutdowns-west-africa" }
+  ],
+  "process": [
+    { "n": "01", "title": "Discover", "icon": "search", "text": "Understand the problem, context, stakeholders and existing evidence." },
+    { "n": "02", "title": "Research", "icon": "microscope", "text": "Review literature, collect data and formulate research questions." },
+    { "n": "03", "title": "Develop", "icon": "code-xml", "text": "Design, build and experiment with appropriate computational models and technologies." },
+    { "n": "04", "title": "Evaluate", "icon": "chart-no-axes-combined", "text": "Validate performance, assess reliability and interpret findings." },
+    { "n": "05", "title": "Deliver & Improve", "icon": "rocket", "text": "Translate research into practical solutions, communicate findings and continuously improve outcomes." }
+  ]
+}

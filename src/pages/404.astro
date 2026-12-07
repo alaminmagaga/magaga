@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+---
+<BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex>
+  <section class="section">
+    <div class="container nf">
+      <svg class="nf__art" viewBox="0 0 320 200" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 176h272" stroke-width="2.2"/>
+        <circle cx="132" cy="96" r="54" fill="#fff"/>
+        <path d="M132 42c-22 18-22 90 0 108M132 42c22 18 22 90 0 108M80 80h104M80 112h104" stroke-width="1.6"/>
+        <path d="M108 66c8-3 16 2 13 10s-12 6-15 14c-3 5-8 3-9-2 1-10 5-18 11-22zM146 100c7-3 13 1 12 8s-8 12-13 9-5-13 1-17z" fill="#F97316" stroke-width="1.8"/>
+        <circle cx="214" cy="118" r="26" fill="#fff" fill-opacity=".7"/>
+        <path d="M232 136l30 30" stroke-width="7"/>
+        <text x="214" y="127" text-anchor="middle" font-family="Plus Jakarta Sans Variable, sans-serif" font-weight="800" font-size="26" fill="#EA580C" stroke="none">?</text>
+      </svg>
+      <p class="nf__code">404</p>
+      <h1 class="heading-underline">This page wandered off the map</h1>
+      <p>The page may have moved during the redesign. Try one of these instead.</p>
+      <div class="nf__actions">
+        <a href="/" class="btn btn--primary">Home <Icon name="arrow-right" stroke={2.2} /></a>
+        <a href="/research/" class="btn btn--outline">Research</a>
+        <a href="/projects/" class="btn btn--outline">Projects</a>
+        <a href="/contact/" class="btn btn--ghost">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .nf__art { width: min(100%, 360px); }
+  .nf__code { font-family: var(--font-head); font-weight: 800; color: var(--orange-700); letter-spacing: 0.1em; }
+  .nf h1 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); }
+  .nf .heading-underline::after { left: 50%; margin-left: -23px; }
+  .nf__actions { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center; margin-top: 0.75rem; }
+</style>

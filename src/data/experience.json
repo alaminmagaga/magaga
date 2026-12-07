@@ -1,0 +1,102 @@
+{
+  "_note": "Dates: only add a 'start'/'end' you can verify from the CV. Leave them out otherwise. 'group' decides where a role appears on /experience. 'featured' roles appear on the homepage.",
+  "roles": [
+    {
+      "title": "Director, SolutionLab",
+      "organisation": "YandyTech Community",
+      "group": "current",
+      "featured": true,
+      "icon": "layers",
+      "summary": "Leading interdisciplinary research, AI innovation, technology product development and research collaborations."
+    },
+    {
+      "title": "Chief Technology and Research Officer",
+      "organisation": "YandyTech Community",
+      "group": "current",
+      "featured": true,
+      "icon": "cpu",
+      "summary": "Leading technology strategy, applied research and the development of evidence-driven digital products and innovation initiatives."
+    },
+    {
+      "title": "Tech & Innovation Lead",
+      "organisation": "Nest Africa AI Innovation Lab",
+      "group": "current",
+      "featured": true,
+      "icon": "rocket",
+      "summary": "Supporting research, emerging technologies and AI-driven innovation."
+    },
+    {
+      "title": "Chief Technology Officer & Research Officer",
+      "organisation": "YandyTech Community",
+      "group": "current",
+      "start": "Jun 2022",
+      "icon": "cpu",
+      "summary": "Leading technology strategy and research, including the development of the YandyTech website and platform. Trained more than 500 young people in digital skills."
+    },
+    {
+      "title": "Core Team Member",
+      "organisation": "Climate Change AI",
+      "group": "current",
+      "icon": "cloud-sun",
+      "summary": "Contributing to Climate Change AI's international research and education community at the intersection of machine learning and climate action."
+    },
+    {
+      "title": "Head of Technology & AI",
+      "organisation": "Brain Builders Youth Development Initiative",
+      "group": "previous",
+      "icon": "brain-circuit",
+      "summary": "Led technology and artificial intelligence work for the initiative."
+    },
+    {
+      "title": "Chapter Lead",
+      "organisation": "Omdena (Kano Chapter)",
+      "group": "previous",
+      "start": "Nov 2022",
+      "icon": "users",
+      "summary": "Organised and facilitated a collaborative challenge to build an open contracting data platform for rural communities in Nigeria, coordinated data scientists, developers and domain experts, and mentored chapter members."
+    },
+    {
+      "title": "Machine Learning & Data Science Instructor",
+      "organisation": "FMIST × DSN 3MTT DeepTech",
+      "group": "teaching",
+      "icon": "graduation-cap",
+      "summary": "Teaching machine learning and data science in the 3MTT DeepTech programme."
+    },
+    {
+      "title": "Data Science Co-Instructor",
+      "organisation": "Click-On Kaduna Data Science Fellowship",
+      "group": "teaching",
+      "icon": "presentation",
+      "summary": "Co-teaching data science to fellows of the Click-On Kaduna Data Science Fellowship."
+    },
+    {
+      "title": "Back End Developer",
+      "organisation": "Dacurate",
+      "group": "earlier",
+      "start": "Mar 2020",
+      "icon": "code-xml",
+      "summary": "Built the platform's back end in Python and Django, and designed APIs, data models and database structures with the front-end, design and data teams."
+    },
+    {
+      "title": "Executive Member",
+      "organisation": "Gender Justice Coalition",
+      "group": "earlier",
+      "start": "Oct 2020",
+      "icon": "scale",
+      "summary": "Led advocacy campaigns, public awareness initiatives and community outreach programmes on gender justice in Kaduna State."
+    },
+    {
+      "title": "Founder",
+      "organisation": "Magtech DiHub",
+      "group": "earlier",
+      "icon": "lightbulb",
+      "summary": "Built early AI web applications, including deep-learning tools for detecting pneumonia in chest X-ray images."
+    }
+  ],
+  "groups": {
+    "current": { "title": "Current roles", "badge": "Current" },
+    "previous": { "title": "Previous roles", "badge": "Previous" },
+    "teaching": { "title": "Teaching & instruction", "badge": "" },
+    "earlier": { "title": "Earlier roles", "badge": "Earlier" }
+  }
+}

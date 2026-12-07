@@ -1,0 +1,215 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ResearchCard from '@/components/ResearchCard.astro';
+import Vignette from '@/components/Vignette.astro';
+import Icon from '@/components/Icon.astro';
+import CopyButton from '@/components/CopyButton.astro';
+import { getResearch, related } from '@/lib/content';
+import { site } from '@/lib/site';
+import speaking from '@/data/speaking.json';
+
+export async function getStaticPaths() {
+  const all = await getResearch();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hasBody = !!entry.body?.trim();
+const recs = related(entry, all);
+const talks = speaking.engagements.filter((e) => e.research === entry.id);
+
+const links = [
+  d.links.paper && { label: 'Read the paper', url: d.links.paper, icon: 'file-text' },
+  d.links.repo && { label: 'Code repository', url: d.links.repo, icon: 'folder-git-2' },
+  d.links.slides && { label: 'Slides', url: d.links.slides, icon: 'presentation' },
+  d.links.poster && { label: 'Poster', url: d.links.poster, icon: 'image' },
+  d.links.brief && { label: 'Policy brief', url: d.links.brief, icon: 'file-text' },
+  d.links.scholar && { label: 'Google Scholar', url: d.links.scholar, icon: 'graduation-cap' },
+].filter(Boolean) as { label: string; url: string; icon: string }[];
+
+const schema = d.published
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ScholarlyArticle',
+      headline: d.title,
+      abstract: d.abstract ?? d.summary,
+      author: d.authors.length ? d.authors.filter((a) => a !== 'et al.').map((name) => ({ '@type': 'Person', name })) : [{ '@id': new URL('/#person', Astro.site).toString() }],
+      datePublished: d.year ? String(d.year) : undefined,
+      isPartOf: d.venue ? { '@type': 'Periodical', name: d.venue } : undefined,
+      url: new URL(`/research/${entry.id}/`, Astro.site).toString(),
+      keywords: [...d.labels, ...d.tags].join(', '),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      name: d.title,
+      abstract: d.abstract ?? d.summary,
+      creator: { '@id': new URL('/#person', Astro.site).toString() },
+      creativeWorkStatus: d.status,
+      keywords: [...d.labels, ...d.tags].join(', '),
+      url: new URL(`/research/${entry.id}/`, Astro.site).toString(),
+    };
+---
+<BaseLayout title={d.title} description={d.summary} type="article" jsonLd={[schema]}>
+  <PageHeader eyebrow={d.labels.join(' · ')} title={d.title} lead={d.summary} crumbs={[{ label: 'Research', href: '/research/' }]}>
+    <div class="head-meta">
+      {d.status && <span class:list={['badge', `badge--${d.statusKind ?? 'neutral'}`]}>{d.status}</span>}
+      {d.studyArea && <span class="chip"><Icon name="map-pin" /> {d.studyArea}</span>}
+      {d.year && <span class="chip"><Icon name="calendar" /> {d.year}</span>}
+    </div>
+  </PageHeader>
+
+  <section class="container detail">
+    <article class="detail__main">
+      <figure class="detail__figure">
+        {d.figures.length ? (
+          d.figures.map((f) => (
+            <div class="detail__fig">
+              <Picture src={f.src} alt={f.alt} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 760px" formats={['avif', 'webp']} />
+              {f.caption && <figcaption>{f.caption}</figcaption>}
+            </div>
+          ))
+        ) : d.cover ? (
+          <div class="detail__fig">
+            <Picture src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 760px" formats={['avif', 'webp']} />
+            <figcaption>{d.coverCredit ? `Cover image: ${d.coverCredit}` : 'Cover illustration, not a research figure.'}</figcaption>
+          </div>
+        ) : (
+          <>
+            <div class="detail__art"><Vignette kind="research" name={d.visual} label={`Illustration for ${d.title}`} /></div>
+            <figcaption>Illustration, not a research figure. Charts and maps from the study will be added here.</figcaption>
+          </>
+        )}
+      </figure>
+
+      {d.abstract && (<section class="block"><h2>Abstract</h2><p>{d.abstract}</p></section>)}
+      {d.motivation && (<section class="block"><h2>Research motivation</h2><p>{d.motivation}</p></section>)}
+      {d.dataset && (<section class="block"><h2>Dataset</h2><p>{d.dataset}</p></section>)}
+      {d.methodology && (<section class="block"><h2>Methodology</h2><p>{d.methodology}</p></section>)}
+
+      {(d.keyFindings.length > 0 || d.numbers.length > 0) && (
+        <section class="block">
+          <h2>Key findings</h2>
+          {d.numbers.length > 0 && (
+            <ul class="numbers" role="list">
+              {d.numbers.map((n) => <li class="card"><span class="numbers__v">{n.value}</span><span class="numbers__l">{n.label}</span></li>)}
+            </ul>
+          )}
+          {d.keyFindings.length > 0 && <ul class="findings">{d.keyFindings.map((k) => <li>{k}</li>)}</ul>}
+        </section>
+      )}
+
+      {hasBody && <section class="block prose"><Content /></section>}
+
+      {(d.presentations.length > 0 || talks.length > 0) && (
+        <section class="block">
+          <h2>Presentations</h2>
+          <ul class="pres" role="list">
+            {d.presentations.map((p) => (
+              <li><Icon name="presentation" size={20} /><div><p class="pres__event">{p.url ? <a class="link" href={p.url}>{p.event}</a> : p.event}</p>{p.date && <p class="pres__date">{p.date}</p>}</div></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(d.citation || d.bibtex) && (
+        <section class="block cite">
+          <h2>Cite this work</h2>
+          {d.citation && (
+            <div class="cite__box">
+              <p id="citation-text">{d.citation}</p>
+              <CopyButton target="citation-text" label="Copy citation" />
+            </div>
+          )}
+          {d.published && d.bibtex && (
+            <div class="cite__bib">
+              <pre id="bibtex-text">{d.bibtex}</pre>
+              <div class="cite__actions">
+                <CopyButton target="bibtex-text" label="Copy BibTeX" />
+                <a href={`/research/${entry.id}.bib`} class="btn btn--ghost btn--sm" download><Icon name="download" size={16} /> Download .bib</a>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+    </article>
+
+    <aside class="detail__side">
+      <div class="card side-card">
+        <h2 class="side-card__title">Overview</h2>
+        <dl>
+          {d.status && <div><dt>Status</dt><dd>{d.status}</dd></div>}
+          <div><dt>Area</dt><dd>{d.categories.join(', ')}</dd></div>
+          {d.studyArea && <div><dt>Study area</dt><dd>{d.studyArea}</dd></div>}
+          {d.authors.length > 0 && <div><dt>Authors</dt><dd>{d.authors.join(', ')}</dd></div>}
+          {d.venue && <div><dt>Venue</dt><dd>{d.venue}</dd></div>}
+          {d.tags.length > 0 && <div><dt>Methods & tools</dt><dd>{d.tags.join(', ')}</dd></div>}
+        </dl>
+        {links.length > 0 && (
+          <ul class="side-links" role="list">
+            {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm side-links__a"><Icon name={l.icon} size={16} /> {l.label} <Icon name="arrow-up-right" size={14} /></a></li>)}
+          </ul>
+        )}
+      </div>
+      <div class="card side-card side-card--cta">
+        <p>Interested in this research or a collaboration?</p>
+        <a href={`/contact/?subject=${encodeURIComponent('Research: ' + d.title.slice(0, 60))}`} class="btn btn--primary btn--sm">Get in touch <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </aside>
+  </section>
+
+  {recs.length > 0 && (
+    <section class="section section--alt related">
+      <div class="container">
+        <div class="section-head"><div><h2 class="heading-underline">Related Research</h2></div><a href="/research/" class="link-arrow">View All Research <Icon name="arrow-right" /></a></div>
+        <div class="grid grid-3">{recs.map((r, i) => <ResearchCard entry={r} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .head-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .page-header :global(h1) { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem); max-width: 26ch; }
+  .detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--section); align-items: start; }
+  .detail__figure { margin: 0 0 2rem; }
+  .detail__art { background: var(--peach); border-radius: var(--radius-lg); border: 1px solid #fbe1c9; aspect-ratio: 16 / 8; display: grid; place-items: center; padding: 1rem; }
+  .detail__fig :global(img) { border-radius: var(--radius-lg); border: 1px solid var(--border); }
+  figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: 0.6rem; }
+  .block { margin-top: 2.25rem; }
+  .block h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+  .block p { max-width: 70ch; }
+  .numbers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin: 1rem 0 1.25rem; }
+  .numbers li { padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .numbers__v { font-family: var(--font-head); font-weight: 800; font-size: 1.9rem; color: var(--orange-600); letter-spacing: -0.02em; line-height: 1.1; }
+  .numbers__l { font-size: 0.875rem; line-height: 1.45; }
+  .findings { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+  .findings li::marker { color: var(--orange); }
+  .pres { list-style: none; padding: 0; display: grid; gap: 0.85rem; }
+  .pres li { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .pres :global(svg) { color: var(--orange-700); flex: none; margin-top: 0.15rem; }
+  .pres__event { color: var(--ink); font-weight: 500; }
+  .pres__date { font-size: var(--fs-small); color: var(--muted); }
+  .cite__box, .cite__bib { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-alt); padding: 1rem 1.1rem; display: grid; gap: 0.75rem; }
+  .cite__box p { font-size: 0.925rem; color: var(--ink); }
+  .cite__bib { margin-top: 0.85rem; }
+  .cite__bib pre { font-size: 0.8rem; white-space: pre-wrap; overflow-x: auto; }
+  .cite__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .detail__side { display: grid; gap: 1rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .side-card { padding: 1.4rem; }
+  .side-card__title { font-size: 1.05rem; }
+  .side-card dl { display: grid; gap: 0.85rem; margin-top: 1rem; }
+  .side-card dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .side-card dd { margin: 0.15rem 0 0; color: var(--ink); font-size: 0.9rem; line-height: 1.5; }
+  .side-links { list-style: none; padding: 1rem 0 0; margin-top: 1rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem; }
+  .side-links__a { width: 100%; justify-content: flex-start; }
+  .side-links__a :global(svg:last-child) { margin-left: auto; color: var(--muted); }
+  .side-card--cta { background: var(--peach); border-color: #fbe1c9; display: grid; gap: 0.85rem; }
+  .side-card--cta p { color: var(--ink); font-weight: 600; font-family: var(--font-head); }
+  .side-card--cta .btn { justify-self: start; }
+  @media (max-width: 960px) { .detail { grid-template-columns: 1fr; } .detail__side { position: static; } }
+</style>

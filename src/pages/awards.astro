@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import awards from '@/data/awards.json';
+import { site } from '@/lib/site';
+---
+<BaseLayout title="Awards & Fellowships" description={`Grants, selections, affiliations and ambassador roles held by ${site.name}.`}>
+  <PageHeader eyebrow="Recognition" title="Awards, Fellowships & Affiliations" lead="Grants, selections and the communities I contribute to." />
+
+  <section class="section section--flush">
+    <div class="container">
+      <h2 class="sub">Grants & selections</h2>
+      <div class="grid grid-3">
+        {awards.recognition.map((a, i) => (
+          <article class:list={['card award reveal', `reveal-delay-${i % 3}`]}>
+            <span class="icon-bubble award__icon"><Icon name={a.icon} size={24} /></span>
+            <p class="award__org">{a.organisation}</p>
+            <h3 class="award__title">{a.title}</h3>
+            <p class="award__text">{a.text}</p>
+            {'link' in a && a.link && <a href={a.link} class="link-arrow award__link">Related research <Icon name="arrow-right" /></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="sub">Affiliations & community leadership</h2>
+      <ul class="aff" role="list">
+        {awards.affiliations.map((a) => (
+          <li class="card aff__item reveal">
+            <span class="icon-bubble aff__icon"><Icon name={a.icon} size={20} /></span>
+            <div><p class="aff__title">{a.organisation}</p><p class="aff__role">{a.title}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section amb-wrap">
+    <div class="container">
+      <h2 class="sub">Ambassador roles</h2>
+      <ul class="amb reveal" role="list">
+        {awards.ambassadorships.map((a) => <li><Icon name="badge-check" size={18} /> {a}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sub { font-size: 1.35rem; margin-bottom: 1.25rem; }
+  .award { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .award__icon { width: 52px; height: 52px; margin-bottom: 0.5rem; }
+  .award__org { font-size: 0.8rem; font-weight: 700; color: var(--orange-700); }
+  .award__title { font-size: 1.1rem; }
+  .award__text { font-size: 0.9rem; }
+  .award__link { margin-top: auto; padding-top: 0.5rem; }
+  .aff { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .aff__item { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; }
+  .aff__icon { width: 46px; height: 46px; }
+  .aff__title { font-family: var(--font-head); font-weight: 700; color: var(--ink); }
+  .aff__role { font-size: 0.875rem; }
+  .amb-wrap { padding-bottom: var(--section); }
+  .amb { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .amb li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 500; font-size: 0.925rem; }
+  .amb :global(svg) { color: var(--orange-700); }
+  @media (max-width: 640px) { .aff { grid-template-columns: 1fr; } }
+</style>

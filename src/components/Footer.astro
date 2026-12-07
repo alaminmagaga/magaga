@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
+import { site, cvLink, socialLinks } from '@/lib/site';
+
+const cv = cvLink();
+const connect = socialLinks(['github', 'linkedin', 'scholar', 'x', 'email']);
+const siteUrl = Astro.site && !Astro.site.hostname.includes('localhost') ? Astro.site : null;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" id="contact-footer">
+  <div class="container footer__grid">
+    <div class="footer__cta">
+      <h2 class="footer__title heading-underline">Let's build something <span class="text-orange">meaningful together.</span></h2>
+      <p>I am open to research collaborations, technology innovation partnerships, academic opportunities, consultancy and interdisciplinary projects that contribute to meaningful societal impact.</p>
+    </div>
+
+    <ul class="footer__contact" role="list">
+      {site.email && (
+        <li><Icon name="mail" size={20} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      )}
+      <li><Icon name="map-pin" size={20} /><span>{site.location}</span></li>
+      {siteUrl && (
+        <li><Icon name="globe" size={20} /><a href={siteUrl.toString()}>{siteUrl.hostname.replace(/^www\./, '')}</a></li>
+      )}
+      <li>
+        <Icon name={cv.icon} size={20} />
+        <a href={cv.href} download={cv.download ? '' : undefined}>{cv.label}</a>
+      </li>
+    </ul>
+
+    <div class="footer__connect">
+      <h2 class="footer__label">Let's Connect</h2>
+      <ul class="social-row" role="list">
+        {connect.map((s) => (
+          <li>
+            <a href={s.url} class="social-btn" aria-label={s.label} {...(s.key !== 'email' ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}>
+              <SocialIcon platform={s.key} size={19} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/contact/" class="link-arrow footer__form-link">Send a message <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© <span data-year>{year}</span> {site.name}. All rights reserved. <svg class="heart" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg></p>
+  </div>
+</footer>
+
+<script>
+  // Keeps the copyright year current even between deploys.
+  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+</script>
+
+<style>
+  .site-footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding-top: clamp(3rem, 2.4rem + 2.6vw, 4.5rem); }
+  .footer__grid { display: grid; grid-template-columns: 1.25fr 1fr 0.9fr; gap: 2.5rem 3rem; align-items: start; }
+  .footer__title { font-size: clamp(1.5rem, 1.25rem + 1vw, 1.95rem); line-height: 1.3; max-width: 17ch; }
+  .footer__cta p { margin-top: 1.25rem; font-size: 0.95rem; max-width: 46ch; }
+  .footer__contact { list-style: none; padding: 0; display: grid; gap: 1rem; padding-top: 0.35rem; }
+  .footer__contact li { display: flex; align-items: center; gap: 0.85rem; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
+  .footer__contact :global(svg) { color: var(--ink); flex: none; }
+  .footer__contact a { word-break: break-word; }
+  .footer__contact a:hover { color: var(--orange-700); text-decoration: underline; text-underline-offset: 3px; }
+  .footer__label { font-size: 1rem; font-weight: 700; }
+  .social-row { display: flex; flex-wrap: wrap; gap: 0.7rem; list-style: none; padding: 0; margin-top: 1rem; }
+  .social-btn {
+    width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); background: #fff;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+  }
+  .social-btn:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+  .footer__form-link { margin-top: 1.25rem; }
+  .footer__bottom { border-top: 1px solid var(--border); margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding-block: 1.4rem; text-align: center; font-size: var(--fs-small); color: var(--muted); }
+  .heart { color: var(--orange); display: inline-block; vertical-align: -2px; margin-left: 0.3rem; }
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__cta { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+</style>

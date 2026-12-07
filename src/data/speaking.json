@@ -1,0 +1,102 @@
+{
+  "_note": "Event dates and locations are the event's own (from the organisers' announcements). Add slides/recording URLs and photos when available.",
+  "engagements": [
+    {
+      "id": "deep-learning-indaba-2026",
+      "event": "Deep Learning Indaba 2026",
+      "location": "Pan-Atlantic University, Lagos, Nigeria",
+      "date": "2–7 August 2026",
+      "year": 2026,
+      "topic": "Research poster on child nutritional status in Nigeria",
+      "role": "Poster presenter",
+      "icon": "presentation",
+      "research": "predicting-chronic-malnutrition-nigeria",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "build-2026",
+      "event": "BUILD 2026 Conference",
+      "location": "Abuja, Nigeria",
+      "date": "21–22 October 2026",
+      "year": 2026,
+      "topic": "Where Should Africa Build AI Compute?",
+      "role": "Presenter",
+      "icon": "server",
+      "research": "where-should-africa-build-ai-compute",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "geoai-africa-2026",
+      "event": "GeoAI Africa 2026",
+      "location": "",
+      "date": "29 October 2026",
+      "year": 2026,
+      "topic": "Mapping Urban Growth Hotspots with GeoAI for Climate-Resilient Planning",
+      "role": "Speaker",
+      "icon": "globe",
+      "research": "geoai-urban-growth-hotspots",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "waiis-2026",
+      "event": "WAIIS 2026",
+      "location": "Lungi, Sierra Leone",
+      "date": "November 2026",
+      "year": 2026,
+      "topic": "Panel participation",
+      "role": "Panellist",
+      "icon": "mic",
+      "research": "",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "nyff-research-engagements",
+      "event": "Nigeria Youth Futures Fund",
+      "location": "Nigeria",
+      "date": "2026",
+      "year": 2026,
+      "topic": "Research engagements on internet shutdowns and democratic resilience in West Africa",
+      "role": "NYFF-supported researcher",
+      "icon": "landmark",
+      "research": "internet-shutdowns-west-africa",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "shebuild-ai-outreach",
+      "event": "SheBuild AI Fellowship",
+      "location": "",
+      "date": "",
+      "year": 2026,
+      "topic": "Community outreach on AI literacy and digital inclusion",
+      "role": "Community outreach",
+      "icon": "users",
+      "research": "",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "youth-opportunities-webinar-2023",
+      "event": "Youth Opportunities webinar",
+      "location": "Online (Google Meet)",
+      "date": "21 May 2023",
+      "year": 2023,
+      "topic": "Navigating Opportunities: Tips for Career Planning and Job Search Strategies",
+      "role": "Host",
+      "icon": "calendar",
+      "research": "",
+      "photo": "youth-opportunities-webinar-2023",
+      "slides": "",
+      "recording": ""
+    }
+  ],
+  "gallery": [
+    { "photo": "speaking-nigeria-climate-innovation-center", "alt": "Alamin Musa Magaga speaking with a microphone in front of a Nigeria Climate Innovation Center banner", "caption": "Speaking at a Nigeria Climate Innovation Center event" },
+    { "photo": "youth-opportunities-webinar-2023", "alt": "Flyer for the Youth Opportunities webinar 'Navigating Opportunities: Tips for Career Planning and Job Search Strategies', 21 May 2023, with Alamin Musa Magaga as host", "caption": "Youth Opportunities career webinar, May 2023 (host)" },
+    { "photo": "gender-justice-training-1", "alt": "Alamin Musa Magaga presenting slides on a projector screen to a class", "caption": "Leading a gender justice training session at Bayero University Kano" }
+  ]
+}

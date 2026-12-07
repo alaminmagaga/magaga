@@ -1,0 +1,30 @@
+---
+import { vignette, mockup } from '@/lib/visuals';
+
+interface Props {
+  kind: 'research' | 'project';
+  name?: string; // research vignette name
+  device?: string;
+  screen?: string;
+  title?: string;
+  label: string; // accessible description
+}
+const { kind, name = 'network', device = 'monitor', screen = 'dashboard', title = '', label } = Astro.props;
+const inner = kind === 'research' ? vignette(name) : mockup(device, screen, title);
+---
+<svg
+  class="vignette"
+  viewBox={kind === 'project' ? '28 4 264 165' : '0 0 320 180'}
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke="#111"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label={label}
+  set:html={inner}
+/>
+<style>
+  .vignette { width: 100%; height: 100%; }
+</style>

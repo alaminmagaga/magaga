@@ -1,0 +1,60 @@
+{
+  "_note": "icon: a Simple Icons slug (brand logo), 'lucide:<name>' for a generic icon, or 'text:<letters>' for a monogram tile.",
+  "primary": [
+    { "name": "Python", "icon": "python" },
+    { "name": "Pandas", "icon": "pandas" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "Scikit-learn", "icon": "scikitlearn" },
+    { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "Keras", "icon": "keras" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "XGBoost", "icon": "text:XGB" },
+    { "name": "CatBoost", "icon": "text:CB" },
+    { "name": "SQL", "icon": "lucide:database" },
+    { "name": "Git & GitHub", "icon": "github" }
+  ],
+  "categories": [
+    {
+      "title": "Artificial Intelligence & Machine Learning",
+      "icon": "brain-circuit",
+      "items": ["Supervised Learning", "Unsupervised Learning", "Deep Learning", "Ensemble Learning", "Explainable AI", "Feature Engineering", "Model Evaluation", "Hyperparameter Optimisation", "Time-Series Forecasting"]
+    },
+    {
+      "title": "Generative AI & NLP",
+      "icon": "languages",
+      "items": ["Large Language Models", "Small Language Models", "Retrieval-Augmented Generation", "AI Agents", "Multilingual NLP", "Prompt Engineering", "Speech AI", "Model Evaluation"]
+    },
+    {
+      "title": "Geospatial & Climate Analytics",
+      "icon": "satellite",
+      "items": ["GIS", "Remote Sensing", "Earth Observation", "Spatial Analysis", "GeoAI", "Climate Data Analysis", "Satellite Data Processing"]
+    },
+    {
+      "title": "Data Science & Statistics",
+      "icon": "chart-no-axes-combined",
+      "items": ["Exploratory Data Analysis", "Statistical Modelling", "Predictive Analytics", "Data Visualisation", "Causal Inference", "Longitudinal Data Analysis"]
+    },
+    {
+      "title": "Programming & Software Development",
+      "icon": "code-xml",
+      "items": ["Python", "SQL", "JavaScript", "HTML", "CSS", "Flask", "Django", "REST APIs", "Git", "GitHub"]
+    },
+    {
+      "title": "Scientific Research",
+      "icon": "microscope",
+      "items": ["Research Design", "Experimental Design", "Literature Review", "Scientific Writing", "Reproducible Research", "Research Documentation"]
+    }
+  ],
+  "tools": {
+    "_note": "Tools named on the 2023 portfolio.",
+    "items": [
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "HTML", "icon": "html5" },
+      { "name": "CSS", "icon": "css" },
+      { "name": "Flask", "icon": "flask" },
+      { "name": "Django", "icon": "django" },
+      { "name": "Docker", "icon": "docker" },
+      { "name": "Jupyter", "icon": "jupyter" }
+    ]
+  }
+}

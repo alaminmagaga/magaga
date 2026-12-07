@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import SocialIcon from '@/components/SocialIcon.astro';
+import contactArt from '@/illustrations/contact.svg?raw';
+import { site, socialLinks } from '@/lib/site';
+
+const profiles = socialLinks(['github', 'linkedin', 'scholar', 'x', 'youtube', 'facebook', 'instagram']);
+const topics = ['Research collaboration', 'Technology partnership', 'Academic opportunity', 'Consultancy', 'Speaking invitation', 'Training or mentorship', 'CV request', 'Other'];
+---
+<BaseLayout title="Contact" description={`Contact ${site.name} about research collaborations, technology partnerships, academic opportunities, consultancy and speaking.`}>
+  <PageHeader eyebrow="Contact" title="Let's Talk" lead="I am open to research collaborations, technology innovation partnerships, academic opportunities, consultancy and interdisciplinary projects that contribute to meaningful societal impact." />
+
+  <section class="section section--flush contact">
+    <div class="container contact__grid">
+      <aside class="contact__info">
+        <div class="contact__art" aria-hidden="true" set:html={contactArt} />
+        <ul class="info-list" role="list">
+          <li><span class="icon-bubble"><Icon name="mail" size={20} /></span><div><p class="info-list__label">Email</p><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+          <li><span class="icon-bubble"><Icon name="map-pin" size={20} /></span><div><p class="info-list__label">Location</p><p>{site.location}</p></div></li>
+          <li><span class="icon-bubble"><Icon name="clock" size={20} /></span><div><p class="info-list__label">Time zone</p><p>West Africa Time (UTC+1)</p></div></li>
+        </ul>
+        <p class="info-list__label profiles-label">Elsewhere</p>
+        <ul class="profiles" role="list">
+          {profiles.map((p) => (
+            <li><a href={p.url} target="_blank" rel="me noopener noreferrer" aria-label={p.label} class="profiles__a"><SocialIcon platform={p.key} size={18} /></a></li>
+          ))}
+        </ul>
+      </aside>
+
+      <div class="card form-card">
+        <h2 class="form-card__title">Send a message</h2>
+        <p class="form-card__hint">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+        <form
+          name="contact"
+          method="POST"
+          action="/contact/thanks/"
+          data-netlify="true"
+          netlify-honeypot="company_website"
+          class="form"
+          novalidate
+          data-contact-form
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <input type="hidden" name="started_at" value="" data-started />
+          <p class="hp" aria-hidden="true">
+            <label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="e-name" />
+              <p class="error" id="e-name" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" />
+              <p class="error" id="e-email" data-error-for="email"></p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-org">Organisation</label>
+              <input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="150" aria-describedby="e-organisation" />
+              <p class="error" id="e-organisation" data-error-for="organisation"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject <span aria-hidden="true">*</span></label>
+              <input id="f-subject" name="subject" type="text" required maxlength="150" list="topics" aria-describedby="e-subject" data-subject />
+              <datalist id="topics">{topics.map((t) => <option value={t} />)}</datalist>
+              <p class="error" id="e-subject" data-error-for="subject"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" rows="6" required minlength="20" maxlength="5000" aria-describedby="e-message m-count"></textarea>
+            <div class="field__foot"><p class="error" id="e-message" data-error-for="message"></p><p class="count" id="m-count" data-count>0 / 5000</p></div>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary" data-submit><span>Send message</span> <Icon name="send" stroke={2} /></button>
+            <p class="privacy">Your details are used only to reply to you.</p>
+          </div>
+          <div class="status" role="status" aria-live="polite" data-status hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const started = form.querySelector<HTMLInputElement>('[data-started]')!;
+    started.value = String(Date.now());
+    const subject = form.querySelector<HTMLInputElement>('[data-subject]')!;
+    const pre = new URLSearchParams(location.search).get('subject');
+    if (pre) subject.value = pre.slice(0, 150);
+    const msg = form.querySelector<HTMLTextAreaElement>('#f-message')!;
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    msg.addEventListener('input', () => (count.textContent = `${msg.value.length} / 5000`));
+    const statusEl = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const setError = (name: string, text: string) => {
+      const input = form.elements.namedItem(name) as HTMLInputElement | null;
+      const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (el) el.textContent = text;
+      if (input) input.setAttribute('aria-invalid', text ? 'true' : 'false');
+    };
+    const validate = () => {
+      const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
+      const errors: Record<string, string> = {};
+      if (v('name').length < 2) errors.name = 'Please enter your name.';
+      if (!emailRe.test(v('email'))) errors.email = 'Please enter a valid email address, like name@example.com.';
+      if (v('subject').length < 3) errors.subject = 'Please add a short subject.';
+      if (v('message').length < 20) errors.message = 'Please write at least 20 characters so I can understand your request.';
+      ['name', 'email', 'subject', 'message', 'organisation'].forEach((n) => setError(n, errors[n] ?? ''));
+      return errors;
+    };
+    const show = (kind: 'success' | 'error', text: string) => {
+      statusEl.hidden = false;
+      statusEl.className = `status status--${kind}`;
+      statusEl.textContent = text;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errors = validate();
+      const first = Object.keys(errors)[0];
+      if (first) {
+        (form.elements.namedItem(first) as HTMLElement).focus();
+        show('error', 'Please fix the highlighted fields and try again.');
+        return;
+      }
+      btn.disabled = true;
+      btn.querySelector('span')!.textContent = 'Sending…';
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch('/.netlify/functions/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.reset();
+          count.textContent = '0 / 5000';
+          started.value = String(Date.now());
+          show('success', 'Thank you. Your message has been sent and I will reply by email as soon as I can.');
+        } else if (res.status === 422 && body.errors) {
+          Object.entries(body.errors as Record<string, string>).forEach(([k, t]) => setError(k, t));
+          show('error', 'Please fix the highlighted fields and try again.');
+        } else if (res.status === 429) {
+          show('error', 'Too many messages in a short time. Please wait a few minutes and try again.');
+        } else {
+          throw new Error(body.error || `HTTP ${res.status}`);
+        }
+      } catch {
+        show('error', 'Sorry, the message could not be sent right now. Please email me directly at the address on this page.');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span')!.textContent = 'Send message';
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact { padding-bottom: var(--section); }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
+  .contact__art :global(svg) { width: 100%; max-width: 340px; height: auto; margin-bottom: 1.5rem; }
+  .info-list { list-style: none; padding: 0; display: grid; gap: 1.1rem; }
+  .info-list li { display: flex; align-items: center; gap: 0.9rem; }
+  .info-list .icon-bubble { width: 46px; height: 46px; }
+  .info-list__label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .info-list a, .info-list p:not(.info-list__label) { color: var(--ink); font-weight: 500; word-break: break-word; }
+  .info-list a:hover { color: var(--orange-700); text-decoration: underline; }
+  .profiles-label { margin-top: 1.75rem; }
+  .profiles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.65rem; }
+  .profiles__a { width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--ink); display: grid; place-items: center; color: var(--ink); transition: all 0.2s; }
+  .profiles__a:hover { background: var(--ink); color: #fff; }
+  .form-card { padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); }
+  .form-card__title { font-size: 1.35rem; }
+  .form-card__hint { font-size: var(--fs-small); color: var(--muted); margin-top: 0.3rem; }
+  .form { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .field { display: grid; gap: 0.4rem; }
+  .field label { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+  .field label span { color: var(--orange-700); }
+  .field input, .field textarea {
+    width: 100%; min-height: 48px; padding: 0.75rem 0.95rem; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); background: #fff; color: var(--ink); font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 150px; line-height: 1.55; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--peach-2); }
+  .field [aria-invalid='true'] { border-color: #b91c1c; }
+  .error { color: #b91c1c; font-size: 0.825rem; min-height: 0; }
+  .error:empty { display: none; }
+  .field__foot { display: flex; justify-content: space-between; gap: 1rem; }
+  .count { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+  .form__actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.25rem; }
+  .form__actions .btn[disabled] { opacity: 0.7; cursor: progress; }
+  .privacy { font-size: 0.8rem; color: var(--muted); }
+  .status { padding: 0.9rem 1rem; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.925rem; }
+  .status--success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .status--error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__info { order: 2; } }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,48 @@
+---
+interface Crumb { label: string; href?: string; }
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[]; }
+const { eyebrow, title, lead, crumbs = [] } = Astro.props;
+const hasArt = Astro.slots.has('art');
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...trail, { label: title }].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(('href' in c && c.href) ? { item: new URL(c.href, Astro.site).toString() } : {}),
+  })),
+};
+---
+<section class="page-header">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs" role="list">
+        {trail.map((c) => (
+          <li><a href={c.href}>{c.label}</a><span aria-hidden="true">/</span></li>
+        ))}
+        <li><span aria-current="page">{title.length > 48 ? title.slice(0, 46) + '…' : title}</span></li>
+      </ol>
+    </nav>
+    <div class:list={[hasArt && 'page-header__grid']}>
+      <div>
+        {eyebrow && <p class="eyebrow ph__eyebrow">{eyebrow}</p>}
+        <h1 class="heading-underline">{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {hasArt && <div class="page-header__art"><slot name="art" /></div>}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+</section>
+
+<style>
+  .breadcrumbs { margin-bottom: 1.5rem; list-style: none; padding: 0; }
+  .breadcrumbs li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .breadcrumbs li:last-child span { color: var(--text-2); }
+  .ph__eyebrow { display: block; color: var(--orange-700); font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .page-header h1 { margin-top: 0.4rem; }
+</style>

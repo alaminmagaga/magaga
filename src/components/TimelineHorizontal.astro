@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+
+interface Role { title: string; organisation: string; icon: string; summary: string; start?: string; end?: string; group: string; }
+interface Props { roles: Role[]; }
+const { roles } = Astro.props;
+const when = (r: Role) => (r.start ? `${r.start} – ${r.end ?? 'Present'}` : r.group === 'current' ? 'Current role' : 'Previous role');
+---
+<ol class="htl" role="list">
+  {roles.map((r, i) => (
+    <li class:list={['htl__item reveal', `reveal-delay-${i % 3}`]}>
+      <span class="icon-bubble"><Icon name={r.icon} size={26} /></span>
+      <div class="htl__text">
+        <p class="htl__when">{when(r)}</p>
+        <h3 class="htl__title">{r.title}</h3>
+        <p class="htl__org">{r.organisation}</p>
+        <p class="htl__summary">{r.summary}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .htl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; position: relative; }
+  .htl__item { display: flex; gap: 1.1rem; align-items: flex-start; position: relative; }
+  .htl__item:not(:last-child)::after {
+    content: ''; position: absolute; top: 31px; right: -1.4rem; width: clamp(24px, 4vw, 54px); height: 2px;
+    background: repeating-linear-gradient(90deg, #f6c39b 0 6px, transparent 6px 11px);
+  }
+  .htl__item:not(:last-child)::before {
+    content: ''; position: absolute; top: 28px; right: -1.6rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); z-index: 1;
+  }
+  .htl__text { min-width: 0; padding-right: 1.5rem; }
+  .htl__when { font-size: 0.8rem; font-weight: 700; color: var(--orange-700); font-family: var(--font-head); }
+  .htl__title { font-size: 1.05rem; margin-top: 0.25rem; }
+  .htl__org { font-size: 0.85rem; font-weight: 600; color: var(--orange-700); margin-top: 0.2rem; }
+  .htl__summary { font-size: 0.875rem; margin-top: 0.5rem; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .htl { grid-template-columns: 1fr; gap: 0; }
+    .htl__item { padding-bottom: 1.75rem; }
+    .htl__item:not(:last-child)::after { top: 70px; left: 31px; right: auto; width: 2px; height: calc(100% - 76px); background: repeating-linear-gradient(180deg, #f6c39b 0 6px, transparent 6px 11px); }
+    .htl__item:not(:last-child)::before { display: none; }
+  }
+</style>

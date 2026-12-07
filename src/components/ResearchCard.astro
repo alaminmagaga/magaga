@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import Vignette from './Vignette.astro';
+
+interface Props { entry: CollectionEntry<'research'>; index?: number; headingLevel?: 'h2' | 'h3'; }
+const { entry, index = 0, headingLevel = 'h3' } = Astro.props;
+const d = entry.data;
+const href = `/research/${entry.id}/`;
+const media = d.cover ?? d.figures[0]?.src;
+const mediaAlt = d.cover ? d.coverAlt : d.figures[0]?.alt;
+const H = headingLevel;
+---
+<article class="card card--hover rcard" data-categories={d.categories.join('|')} data-search={`${d.title} ${d.summary} ${d.labels.join(' ')} ${d.tags.join(' ')}`.toLowerCase()}>
+  <div class:list={['rcard__media', index % 2 ? 'is-grey' : 'is-peach']}>
+    {media ? (
+      <Picture src={media} alt={mediaAlt ?? ''} widths={[400, 720]} sizes="(max-width: 640px) 100vw, 400px" formats={['avif', 'webp']} />
+    ) : (
+      <Vignette kind="research" name={d.visual} label={`Illustration for ${d.title}`} />
+    )}
+  </div>
+  <div class="rcard__body">
+    <p class="rcard__labels">{d.labels.join(' · ')}</p>
+    <H class="rcard__title"><a href={href} class="stretched">{d.title}</a></H>
+    <p class="rcard__summary">{d.summary}</p>
+    <div class="rcard__meta">
+      {d.status && <span class:list={['badge', `badge--${d.statusKind ?? 'neutral'}`]}>{d.status}</span>}
+    </div>
+    {d.tags.length > 0 && (
+      <ul class="tags" aria-label="Methods and tools">{d.tags.map((t) => <li>{t}</li>)}</ul>
+    )}
+    <div class="rcard__foot">
+      <span class="rcard__more">Read more <Icon name="arrow-right" size={16} stroke={2} /></span>
+      <span class="rcard__links">
+        {d.links.paper && <a href={d.links.paper} target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Paper (opens in new tab)"><Icon name="file-text" size={18} /></a>}
+        {d.links.repo && <a href={d.links.repo} target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Code repository (opens in new tab)"><Icon name="folder-git-2" size={18} /></a>}
+      </span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .rcard { position: relative; display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+  .rcard__media { aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .rcard__media.is-peach { background: var(--peach); }
+  .rcard__media.is-grey { background: var(--grey-panel); }
+  .rcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .rcard__media :global(img), .rcard__media :global(.vignette) { transition: transform 0.5s var(--ease); }
+  .rcard:hover .rcard__media :global(img), .rcard:hover .rcard__media :global(.vignette) { transform: scale(1.04); }
+  .rcard__body { padding: 1.25rem 1.35rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .rcard__labels { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: var(--orange-700); }
+  .rcard__title { font-size: 1.08rem; line-height: 1.35; font-weight: 700; }
+  .rcard__title a:hover { color: var(--orange-700); }
+  .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .rcard__summary { font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .rcard__meta:empty { display: none; }
+  .rcard__foot { margin-top: auto; padding-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+  .rcard__more { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-head); font-weight: 700; font-size: 0.875rem; color: var(--ink); }
+  .rcard__more :global(svg) { color: var(--orange-700); transition: transform 0.25s var(--ease); }
+  .rcard:hover .rcard__more :global(svg) { transform: translateX(3px); }
+  .rcard__links { display: flex; gap: 0.25rem; position: relative; z-index: 2; }
+  .icon-link { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; color: var(--ink); }
+  .icon-link:hover { background: var(--peach); color: var(--orange-700); }
+  .tags { position: relative; }
+</style>

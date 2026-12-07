@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import FilterScript from '@/components/FilterScript.astro';
+import Icon from '@/components/Icon.astro';
+import { getProjects } from '@/lib/content';
+import { site } from '@/lib/site';
+
+const current = await getProjects('current');
+const earlier = await getProjects('earlier');
+const filters = ['Civic Tech', 'Health', 'Climate & Energy', 'Agriculture', 'Mining', 'Speech & Language'];
+const search = (p: (typeof current)[number]) => `${p.data.title} ${p.data.tagline} ${p.data.summary} ${p.data.tags.join(' ')}`.toLowerCase();
+---
+<BaseLayout title="Projects" description={`Projects by ${site.name}: AI-powered civic technology, digital health, climate intelligence, agriculture and mining transparency platforms.`}>
+  <PageHeader eyebrow="Projects" title="Projects" lead="AI-powered products and initiatives for civic participation, health, climate and sustainable development, plus earlier machine learning applications." />
+
+  <section class="section section--flush projects-page">
+    <div class="container" data-filter-root data-noun="projects">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All Projects</button>
+          {filters.map((f) => <button class="filter-btn" data-filter={f} aria-pressed="false">{f}</button>)}
+        </div>
+        <label class="search">
+          <span class="sr-only">Search projects</span>
+          <Icon name="search" />
+          <input type="search" placeholder="Search projects…" data-search-input autocomplete="off" />
+        </label>
+      </div>
+      <p class="count" aria-live="polite"><span data-filter-count>{current.length + earlier.length} projects</span></p>
+
+      <div class="group">
+        <h2 class="group__title">Current projects</h2>
+        <div class="grid grid-3">
+          {current.map((p, i) => <div data-filter-item data-categories={p.data.categories.join('|')} data-search={search(p)}><ProjectCard entry={p} index={i} /></div>)}
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="group__title">Earlier work</h2>
+        <p class="group__intro">Machine learning and web applications from the earlier portfolio, kept for the record. Screenshots are from the original apps.</p>
+        <div class="grid grid-3">
+          {earlier.map((p, i) => <div data-filter-item data-categories={p.data.categories.join('|')} data-search={search(p)}><ProjectCard entry={p} index={i} /></div>)}
+        </div>
+      </div>
+      <p class="empty-state" data-filter-empty hidden>No projects match that filter. Try another category or clear the search.</p>
+    </div>
+  </section>
+  <FilterScript />
+</BaseLayout>
+
+<style>
+  .projects-page { padding-bottom: var(--section); }
+  .count { font-size: var(--fs-small); color: var(--muted); margin: -0.75rem 0 1.25rem; }
+  .group + .group { margin-top: 3.5rem; }
+  .group__title { font-size: 1.35rem; margin-bottom: 1.25rem; }
+  .group__intro { margin: -0.6rem 0 1.25rem; font-size: 0.95rem; max-width: 70ch; }
+  [data-filter-item][hidden] { display: none; }
+  .group:not(:has([data-filter-item]:not([hidden]))) { display: none; }
+</style>

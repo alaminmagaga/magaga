@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ResearchCard from '@/components/ResearchCard.astro';
+import FilterScript from '@/components/FilterScript.astro';
+import Icon from '@/components/Icon.astro';
+import home from '@/data/home.json';
+import { getResearch } from '@/lib/content';
+import { site } from '@/lib/site';
+
+const research = await getResearch();
+const filters = ['Climate', 'Public Health', 'Geospatial', 'Machine Learning', 'Civic Technology', 'AI Infrastructure'];
+const statusNote = 'Statuses are stated as they are: manuscripts under review, conference presentations and supported research are not labelled as published papers.';
+---
+<BaseLayout title="Research" description={`Research by ${site.name} across machine learning, explainable AI, climate informatics, computational public health, geospatial data science and civic technology.`}>
+  <PageHeader eyebrow="Research" title="Research Portfolio" lead={home.researchAreas.intro + ' Filter by area or search by keyword.'} />
+
+  <section class="section section--flush research-page">
+    <div class="container" data-filter-root data-noun="studies">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter research by area">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All Research</button>
+          {filters.map((f) => <button class="filter-btn" data-filter={f} aria-pressed="false">{f}</button>)}
+        </div>
+        <label class="search">
+          <span class="sr-only">Search research</span>
+          <Icon name="search" />
+          <input type="search" placeholder="Search research…" data-search-input autocomplete="off" />
+        </label>
+      </div>
+      <p class="count" aria-live="polite"><span data-filter-count>{research.length} studies</span></p>
+      <div class="grid grid-3">
+        {research.map((r, i) => (
+          <div data-filter-item data-categories={r.data.categories.join('|')} data-search={`${r.data.title} ${r.data.summary} ${r.data.labels.join(' ')} ${r.data.tags.join(' ')} ${r.data.studyArea ?? ''}`.toLowerCase()}>
+            <ResearchCard entry={r} index={i} headingLevel="h2" />
+          </div>
+        ))}
+      </div>
+      <p class="empty-state" data-filter-empty hidden>No research matches that filter yet. Try another area or clear the search.</p>
+      <p class="note"><Icon name="info" size={16} /> {statusNote} See <a class="link" href={site.social.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a> for citable outputs.</p>
+    </div>
+  </section>
+  <FilterScript />
+</BaseLayout>
+
+<style>
+  .research-page { padding-bottom: var(--section); }
+  .count { font-size: var(--fs-small); color: var(--muted); margin: -0.75rem 0 1.25rem; }
+  .note { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 2rem; font-size: var(--fs-small); color: var(--muted); max-width: 80ch; }
+  .note :global(svg) { flex: none; margin-top: 0.2rem; }
+  [data-filter-item][hidden] { display: none; }
+</style>

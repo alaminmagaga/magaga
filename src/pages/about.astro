@@ -1,0 +1,115 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import SocialIcon from '@/components/SocialIcon.astro';
+import ProcessFlow from '@/components/ProcessFlow.astro';
+import home from '@/data/home.json';
+import { site, cvLink, socialLinks } from '@/lib/site';
+import { photo } from '@/lib/photos';
+
+const cv = cvLink();
+const profiles = socialLinks(['github', 'linkedin', 'scholar', 'x', 'email']);
+const roleIcons = ['brain-circuit', 'microscope', 'landmark', 'lightbulb', 'graduation-cap'];
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: { '@id': new URL('/#person', Astro.site).toString() },
+  name: `About ${site.name}`,
+};
+---
+<BaseLayout title="About" description={`About ${site.name}: Nigeria-based ML Engineer, applied AI researcher, civic technologist and technology innovation leader.`} type="profile" jsonLd={[profilePage]}>
+  <PageHeader eyebrow="About" title="About Me" lead={home.about.full[0]}>
+    <Fragment slot="art">
+      <div class="portrait">
+        <span class="portrait__shape" aria-hidden="true"></span>
+        <Picture src={photo('alamin-magaga-portrait')} alt={`Portrait of ${site.name}`} widths={[320, 400]} sizes="320px" formats={['avif', 'webp']} loading="eager" class="portrait__img" />
+        <span class="portrait__tag"><Icon name="map-pin" size={16} /> {site.location}</span>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  <section class="section section--flush">
+    <div class="container about-grid">
+      <div class="reveal">
+        <div class="prose">{home.about.full.slice(1).map((p) => <p>{p}</p>)}</div>
+        <div class="about-actions">
+          <a href="/research/" class="btn btn--primary">Explore My Research <Icon name="arrow-right" stroke={2.2} /></a>
+          <a href={cv.href} class="btn btn--outline" download={cv.download ? '' : undefined}>{cv.label} <Icon name={cv.icon} stroke={2.2} /></a>
+        </div>
+      </div>
+      <aside class="card facts reveal reveal-delay-1" aria-label="Quick facts">
+        <h2 class="facts__title">At a glance</h2>
+        <dl>
+          <div><dt>Based in</dt><dd>{site.location}</dd></div>
+          <div><dt>Current focus</dt><dd>Director, SolutionLab — {site.affiliation}</dd></div>
+          <div><dt>Research areas</dt><dd>Explainable AI, climate informatics, computational public health, geospatial data science, multilingual NLP, civic technology</dd></div>
+          <div><dt>Communities</dt><dd>Climate Change AI · Nest Africa AI Innovation Lab · Omdena</dd></div>
+        </dl>
+        <ul class="facts__social" role="list">
+          {profiles.map((s) => (
+            <li><a href={s.url} class="facts__link" {...(s.key !== 'email' ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}><SocialIcon platform={s.key} size={18} /> {s.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal"><div><h2 class="heading-underline">What I Do</h2><p>The roles that shape my work across research, engineering and community.</p></div></div>
+      <ul class="roles" role="list">
+        {site.allRoles.map((r, i) => (
+          <li class:list={['card roles__item reveal', `reveal-delay-${i % 3}`]}>
+            <span class="icon-bubble"><Icon name={roleIcons[i]} size={24} /></span>
+            <span>{r}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><div><h2 class="heading-underline">Personal & Professional Values</h2></div></div>
+      <ul class="values-grid" role="list">
+        {home.values.map((v, i) => (
+          <li class:list={['card values-grid__item reveal', `reveal-delay-${i % 3}`]}><Icon name={v.icon} size={26} class="icon-orange" stroke={1.7} /><span>{v.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><div><h2 class="heading-underline">How I Work</h2><p>A research and innovation process that runs from understanding a problem to delivering and improving a solution.</p></div></div>
+      <ProcessFlow steps={home.process} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .portrait { position: relative; width: min(100%, 320px); margin-inline: auto 0; }
+  .portrait__shape { position: absolute; inset: 18px -18px -18px 18px; border-radius: 22px; background: var(--peach); border: 2px solid var(--ink); }
+  .portrait :global(.portrait__img) { position: relative; border-radius: 20px; border: 2px solid var(--ink); width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+  .portrait__tag { position: absolute; left: -14px; bottom: 22px; display: inline-flex; align-items: center; gap: 0.35rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .portrait__tag :global(svg) { color: var(--orange-700); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; padding-bottom: var(--section); }
+  .about-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+  .facts { padding: 1.6rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .facts__title { font-size: 1.1rem; }
+  .facts dl { margin-top: 1rem; display: grid; gap: 1rem; }
+  .facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
+  .facts dd { margin: 0.2rem 0 0; color: var(--ink); font-size: 0.925rem; line-height: 1.5; }
+  .facts__social { list-style: none; padding: 1.1rem 0 0; margin-top: 1.25rem; border-top: 1px solid var(--border); display: grid; gap: 0.35rem; }
+  .facts__link { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .facts__link:hover { color: var(--orange-700); }
+  .roles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .roles__item { padding: 1.4rem 1.1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; font-family: var(--font-head); font-weight: 700; color: var(--ink); font-size: 0.95rem; line-height: 1.35; }
+  .values-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .values-grid__item { padding: 1.25rem 1.4rem; display: flex; align-items: center; gap: 0.9rem; font-family: var(--font-head); font-weight: 700; color: var(--ink); }
+  @media (max-width: 1024px) { .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .facts { position: static; } .portrait { margin-inline: 0; } }
+  @media (max-width: 640px) { .roles, .values-grid { grid-template-columns: 1fr 1fr; } }
+</style>

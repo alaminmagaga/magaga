@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Icon from '@/components/Icon.astro';
+import { site, sameAs } from '@/lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  publishedTime?: string;
+}
+const {
+  title,
+  description = site.seo.description,
+  image = '/og/default.png',
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
+  publishedTime,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : site.seo.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+
+// Person schema on every page keeps the identity consistent for search engines.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).toString(),
+  name: site.name,
+  url: new URL('/', Astro.site).toString(),
+  image: new URL('/og/portrait.jpg', Astro.site).toString(),
+  jobTitle: site.titles.join(', '),
+  description: site.seo.description,
+  email: site.email ? `mailto:${site.email}` : undefined,
+  address: { '@type': 'PostalAddress', addressLocality: 'Kaduna', addressCountry: site.country },
+  affiliation: { '@type': 'Organization', name: site.affiliation },
+  knowsAbout: site.knowsAbout,
+  sameAs: sameAs(),
+};
+const schemas = [person, ...jsonLd];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Research Notes`} href="/rss.xml" />
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.seo.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.titles.join(' · ')}`} />
+    <meta property="og:locale" content="en_GB" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {site.social.x && <meta name="twitter:creator" content={'@' + site.social.x.split('/').pop()} />}
+    <meta name="twitter:title" content={title ?? site.seo.title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <a href="#main" class="to-top" aria-label="Back to top" data-to-top><Icon name="arrow-up" size={20} stroke={2} /></a>
+
+    <script>
+      // Reveal-on-scroll (respects reduced motion via CSS).
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+      // Back-to-top button.
+      const top = document.querySelector<HTMLAnchorElement>('[data-to-top]');
+      const toggleTop = () => top?.classList.toggle('is-visible', window.scrollY > 900);
+      toggleTop();
+      window.addEventListener('scroll', toggleTop, { passive: true });
+      top?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        document.getElementById('main')?.focus({ preventScroll: true });
+      });
+    </script>
+    <style>
+      main:focus { outline: none; }
+      .to-top {
+        position: fixed; right: clamp(1rem, 2vw, 1.75rem); bottom: clamp(1rem, 2vw, 1.75rem); z-index: 90; width: 46px; height: 46px; border-radius: 50%;
+        display: grid; place-items: center; background: var(--ink); color: #fff; box-shadow: var(--shadow-lift);
+        opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0.25s, background-color 0.2s;
+      }
+      .to-top:global(.is-visible) { opacity: 1; visibility: visible; transform: none; }
+      .to-top:hover { background: var(--orange-700); }
+    </style>
+  </body>
+</html>

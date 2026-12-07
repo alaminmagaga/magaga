@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo } from '@/lib/photos';
+import nutritionVisual from '@/assets/research/child-malnutrition-ml.png';
+import shutdownVisual from '@/assets/research/internet-shutdowns-west-africa.png';
+import computeVisual from '@/assets/research/africa-ai-compute.png';
+import geoaiVisual from '@/assets/research/ushafa-urban-growth.jpg';
+import speakingVisual from '@/assets/photos/speaking-nigeria-climate-innovation-center.jpg';
+import trainingVisual from '@/assets/photos/gender-justice-training-1.jpg';
+
+interface Engagement {
+  id: string;
+  event: string;
+  location?: string;
+  date?: string;
+  topic: string;
+  role: string;
+  research?: string;
+  slides?: string;
+  recording?: string;
+  photo?: string;
+}
+
+interface Props { engagement: Engagement; compact?: boolean; delay?: number; }
+const { engagement: e, compact = false, delay = 0 } = Astro.props;
+const visualById = {
+  'deep-learning-indaba-2026': nutritionVisual,
+  'build-2026': computeVisual,
+  'geoai-africa-2026': geoaiVisual,
+  'waiis-2026': speakingVisual,
+  'nyff-research-engagements': shutdownVisual,
+  'shebuild-ai-outreach': trainingVisual,
+} as const;
+const visual = e.photo ? photo(e.photo) : visualById[e.id as keyof typeof visualById] ?? speakingVisual;
+const alt = e.photo ? `Event material for ${e.event}` : `Visual representing ${e.topic} at ${e.event}`;
+---
+<article class:list={['card talk-card reveal', compact && 'talk-card--compact', `reveal-delay-${delay}`]} id={compact ? undefined : e.id}>
+  <div class="talk-card__photo">
+    <Picture src={visual} alt={alt} widths={[480, 800]} sizes="(max-width: 640px) 100vw, 600px" formats={['avif', 'webp']} />
+    <span class="talk-card__role">{e.role}</span>
+  </div>
+  <div class="talk-card__body">
+    {e.date && <p class="talk-card__date"><Icon name="calendar" size={14} /> {e.date}</p>}
+    <h3 class="talk-card__event">{e.event}</h3>
+    <p class="talk-card__topic">{e.topic}</p>
+    {e.location && <p class="talk-card__location"><Icon name="map-pin" size={14} /> {e.location}</p>}
+    {!compact && (e.research || e.slides || e.recording) && (
+      <div class="talk-card__links">
+        {e.research && <a href={`/research/${e.research}/`} class="link-arrow">Related research <Icon name="arrow-right" /></a>}
+        {e.slides && <a href={e.slides} class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer"><Icon name="presentation" size={16} /> Slides</a>}
+        {e.recording && <a href={e.recording} class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} /> Recording</a>}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .talk-card { overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+  .talk-card__photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--grey-panel); }
+  .talk-card__photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .talk-card:hover .talk-card__photo :global(img) { transform: scale(1.035); }
+  .talk-card__role { position: absolute; left: 0.8rem; bottom: 0.75rem; padding: 0.32rem 0.65rem; border-radius: 999px; background: rgba(18, 20, 24, 0.82); color: #fff; font: 700 0.72rem/1 var(--font-head); backdrop-filter: blur(8px); }
+  .talk-card__body { padding: 1.25rem 1.35rem 1.35rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .talk-card__date, .talk-card__location { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); font-size: 0.8rem; }
+  .talk-card__date { color: var(--orange-700); font-weight: 700; font-family: var(--font-head); }
+  .talk-card__event { font-size: 1.08rem; }
+  .talk-card__topic { font-size: 0.9rem; line-height: 1.55; }
+  .talk-card__location { margin-top: auto; padding-top: 0.3rem; }
+  .talk-card__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: auto; padding-top: 0.75rem; }
+</style>

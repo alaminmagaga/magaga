@@ -1,3 +1,0 @@
-# Portfolio redesign
-
-Serve this directory with `python -m http.server 8000` and open http://localhost:8000. Existing legacy pages and assets are retained. Contact form uses existing Netlify Forms integration; verify on deployed Netlify site. CV is a printable web profile, not an authenticated academic CV. Research/project visuals are symbolic icons until actual charts and screenshots are supplied. Update HTML entries and listing cards together. No fabricated dates, papers or social URLs. Browser, Lighthouse and production form tests remain to be performed. Review roles and research status before publishing.

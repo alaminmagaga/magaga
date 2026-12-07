@@ -1,0 +1,39 @@
+{
+  "_note": "Single source of truth for personal details. Leave a value empty (\"\") to hide it everywhere on the site.",
+  "name": "Alamin Musa Magaga",
+  "firstName": "Alamin Musa",
+  "accentName": "Magaga",
+  "logo": { "text": "AMM", "accent": "." },
+  "titles": ["ML Engineer", "Applied AI Researcher", "Civic Technologist"],
+  "allRoles": ["ML Engineer", "Applied AI Researcher", "Civic Technologist", "Technology Innovation Leader", "Technical Educator and Mentor"],
+  "seo": {
+    "title": "Alamin Musa Magaga — ML Engineer, Applied AI Researcher & Civic Technologist",
+    "description": "Alamin Musa Magaga is a Nigerian ML Engineer, applied AI researcher and civic technologist specialising in explainable AI, climate informatics, computational public health and geospatial data science."
+  },
+  "location": "Kaduna, Nigeria",
+  "country": "NG",
+  "email": "alaminmusamagaga@gmail.com",
+  "cv": {
+    "_note": "Put the PDF at public/cv/Alamin-Musa-Magaga-CV.pdf. Until the file exists, CV buttons become 'Request CV' and link to the contact form.",
+    "file": "/cv/Alamin-Musa-Magaga-CV.pdf"
+  },
+  "affiliation": "YandyTech Community",
+  "social": {
+    "github": "https://github.com/alaminmagaga",
+    "scholar": "https://scholar.google.com/citations?user=RsU0BRO9VFoC",
+    "linkedin": "",
+    "x": "https://x.com/alamin_magaga",
+    "facebook": "https://facebook.com/alaminmusa.magaga",
+    "instagram": "https://www.instagram.com/alamin_magaga/",
+    "youtube": "https://www.youtube.com/channel/UCy3KM0QxpZUTgKjXRVID6-A"
+  },
+  "knowsAbout": [
+    "Machine Learning",
+    "Explainable Artificial Intelligence",
+    "Climate Informatics",
+    "Computational Public Health",
+    "Geospatial Data Science",
+    "Natural Language Processing",
+    "Civic Technology"
+  ]
+}
