@@ -11,6 +11,9 @@
       "role": "Poster presenter",
       "icon": "presentation",
       "research": "predicting-chronic-malnutrition-nigeria",
+      "photo": "deep-learning-indaba-2026-poster",
+      "photoAlt": "Research poster 'Machine Learning for Predicting Child Stunting in Nigeria: Inequality, Geography, and Policy Targeting' on display at Deep Learning Indaba 2026",
+      "photoPosition": "center 30%",
       "slides": "",
       "recording": ""
     },
@@ -24,6 +27,9 @@
       "role": "Presenter",
       "icon": "server",
       "research": "where-should-africa-build-ai-compute",
+      "photo": "build-2026-conference",
+      "photoAlt": "Alamin Musa Magaga standing beside the BUILD 2026 backdrop with a colourful map of Africa",
+      "photoPosition": "70% 40%",
       "slides": "",
       "recording": ""
     },
@@ -50,6 +56,24 @@
       "role": "Panellist",
       "icon": "mic",
       "research": "",
+      "photo": "waiis-2026-panel",
+      "photoAlt": "Alamin Musa Magaga speaking at a panel table with his name plate, shown on the large screen above the WAIIS 2026 stage in Lungi, Sierra Leone",
+      "slides": "",
+      "recording": ""
+    },
+    {
+      "id": "eacf-ai-future-of-education-2026",
+      "event": "EACF Webinar Series — International Day of Education",
+      "location": "Online (Google Meet)",
+      "date": "24 January 2026",
+      "year": 2026,
+      "topic": "AI and the Future of Education in Nigeria: The Role of Youth as Change Agents",
+      "role": "Speaker",
+      "icon": "mic",
+      "research": "",
+      "photo": "eacf-ai-future-of-education-2026",
+      "photoAlt": "Flyer for the EACF Webinar Series session 'AI and the Future of Education in Nigeria: The Role of Youth as Change Agents', 24 January 2026, 4:30 PM on Google Meet, featuring Alamin Musa Magaga, Chief Technical Officer, YandyTech",
+      "photoPosition": "center 35%",
       "slides": "",
       "recording": ""
     },
@@ -68,14 +92,16 @@
     },
     {
       "id": "shebuild-ai-outreach",
-      "event": "SheBuild AI Fellowship",
-      "location": "",
+      "event": "SheBuilds AI Fellowship",
+      "location": "Kaduna State, Nigeria",
       "date": "",
       "year": 2026,
       "topic": "Community outreach on AI literacy and digital inclusion",
       "role": "Community outreach",
       "icon": "users",
       "research": "",
+      "photo": "shebuilds-ai-fellowship-kaduna",
+      "photoAlt": "Alamin Musa Magaga teaching at a laptop in front of a screen, with fellows in hijabs working on laptops in the foreground, beside a SheBuilds AI Fellowship banner reading 'Building Africa's Next Generation of Women AI Innovators (Kaduna State)'",
       "slides": "",
       "recording": ""
     },
@@ -95,6 +121,11 @@
     }
   ],
   "gallery": [
+    { "photo": "shebuilds-ai-fellowship-kaduna", "alt": "Alamin Musa Magaga teaching at a laptop in front of a screen, with fellows in hijabs working on laptops in the foreground, beside a SheBuilds AI Fellowship banner reading 'Building Africa's Next Generation of Women AI Innovators (Kaduna State)'", "caption": "Teaching a session for the SheBuilds AI Fellowship, Kaduna State" },
+    { "photo": "eacf-ai-future-of-education-2026", "alt": "Flyer for the EACF Webinar Series session 'AI and the Future of Education in Nigeria: The Role of Youth as Change Agents', 24 January 2026, 4:30 PM on Google Meet, featuring Alamin Musa Magaga, Chief Technical Officer, YandyTech", "caption": "Enibo Albert Charity Foundation webinar on AI and the future of education in Nigeria, International Day of Education, January 2026 (speaker)" },
+    { "photo": "waiis-2026-panel", "alt": "Alamin Musa Magaga speaking at a panel table with his name plate, shown on the large screen above the WAIIS 2026 stage in Lungi, Sierra Leone", "caption": "Panel at the West Africa Integration & Investment Summit (WAIIS) 2026, Lungi, Sierra Leone" },
+    { "photo": "deep-learning-indaba-2026-poster", "alt": "Research poster 'Machine Learning for Predicting Child Stunting in Nigeria: Inequality, Geography, and Policy Targeting' on display at Deep Learning Indaba 2026", "caption": "Research poster on child nutritional status in Nigeria, Deep Learning Indaba 2026" },
+    { "photo": "build-2026-conference", "alt": "Alamin Musa Magaga standing beside the BUILD 2026 backdrop with a colourful map of Africa", "caption": "At BUILD 2026, Abuja" },
     { "photo": "speaking-nigeria-climate-innovation-center", "alt": "Alamin Musa Magaga speaking with a microphone in front of a Nigeria Climate Innovation Center banner", "caption": "Speaking at a Nigeria Climate Innovation Center event" },
     { "photo": "youth-opportunities-webinar-2023", "alt": "Flyer for the Youth Opportunities webinar 'Navigating Opportunities: Tips for Career Planning and Job Search Strategies', 21 May 2023, with Alamin Musa Magaga as host", "caption": "Youth Opportunities career webinar, May 2023 (host)" },
     { "photo": "gender-justice-training-1", "alt": "Alamin Musa Magaga presenting slides on a projector screen to a class", "caption": "Leading a gender justice training session at Bayero University Kano" }

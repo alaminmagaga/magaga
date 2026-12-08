@@ -227,20 +227,6 @@ const website = {
     </div>
   </section>
 
-  <!-- ============ OPEN SOURCE BAND ============ -->
-  <section class="container oss-wrap" aria-labelledby="oss-title">
-    <div class="oss reveal">
-      <div>
-        <h2 id="oss-title" class="oss__title">Open Source & Resources</h2>
-        <p>Research code, notebooks, policy briefs and presentations, shared openly for reproducible research.</p>
-      </div>
-      <div class="oss__actions">
-        <a href={site.social.github} class="btn btn--outline" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="github" size={18} /> GitHub</a>
-        <a href={site.social.scholar} class="btn btn--outline" target="_blank" rel="me noopener noreferrer"><SocialIcon platform="scholar" size={18} /> Google Scholar</a>
-        <a href="/resources/" class="btn btn--primary">Browse Resources <Icon name="arrow-right" stroke={2.2} /></a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -325,12 +311,6 @@ const website = {
   .ambassadors__list li { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.7rem; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--border); color: var(--text-2); font-size: 0.78rem; font-weight: 600; }
   .ambassadors__list :global(svg) { color: var(--orange-700); }
 
-  /* Open source band */
-  .oss-wrap { padding-bottom: var(--section); }
-  .oss { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); border-radius: var(--radius-lg); background: var(--peach); border: 1px solid #fbe1c9; }
-  .oss__title { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem); }
-  .oss p { margin-top: 0.4rem; max-width: 52ch; }
-  .oss__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
   @media (max-width: 960px) {
     .hero__grid, .about__grid, .duo { grid-template-columns: 1fr; }

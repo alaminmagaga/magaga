@@ -99,28 +99,4 @@ const projects = defineCollection({
     }),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    category: z.enum([
-      'Artificial Intelligence',
-      'Scientific Research',
-      'Climate Informatics',
-      'Public Health',
-      'Geospatial Intelligence',
-      'Civic Technology',
-      'Technical Tutorials',
-      'Responsible AI',
-    ]),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-    math: z.boolean().default(false),
-    references: z.array(z.string()).default([]),
-  }),
-});
-
-export const collections = { research, projects, blog };
+export const collections = { research, projects };

@@ -18,8 +18,9 @@ featured: true
 order: 1
 year: 2026
 visual: "nutrition"
-cover: "../../assets/research/child-malnutrition-ml.png"
-coverAlt: "Editorial data illustration of childhood nutrition indicators and machine-learning risk patterns across Nigeria"
+cover: "../../assets/research/child-malnutrition-muac-katsina.jpg"
+coverAlt: "A young child held by their mother has their mid-upper arm circumference measured with a colour-coded tape during malnutrition screening in Katsina State, Nigeria"
+coverCredit: "A child is checked for signs of malnutrition in Katsina State, Nigeria (2011), DFID – UK Department for International Development, CC BY-SA 2.0, via Wikimedia Commons"
 studyArea: "Nigeria"
 abstract: "This research investigates socioeconomic inequalities, demographic factors and regional variation in chronic malnutrition (stunting) among children under five in Nigeria, and evaluates machine learning models that predict which children are at risk. It draws on nationally representative demographic and health survey data."
 dataset: "Nationally representative demographic and health survey records covering 45,279 children under five in Nigeria."

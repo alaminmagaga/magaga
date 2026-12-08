@@ -5,7 +5,7 @@ Source for the personal website of **Alamin Musa Magaga**, ML Engineer, Applied 
 The 2026 redesign replaces the 2023 Bootstrap/jQuery template. It keeps the same hosting (Netlify) and the same contact-form service (Netlify Forms). The site is now generated from content files, so each fact is written once and reused everywhere.
 
 - **Framework:** [Astro 7](https://astro.build), static output. Each page is plain HTML and CSS. About 2.5 KB of JavaScript in total covers the menus, filters, lightbox and form.
-- **Content:** Markdown (research, projects, blog) and JSON (profile, experience, skills, talks, teaching, awards, resources)
+- **Content:** Markdown (research, projects) and JSON (profile, experience, skills, talks, teaching, awards)
 - **Hosting:** Netlify (static files + one serverless function for the contact form)
 - **Fonts:** Plus Jakarta Sans (headings) and Inter (body), self-hosted via Fontsource
 - **Icons:** Lucide (outline icons), Simple Icons (technology and platform logos), inlined at build time
@@ -64,13 +64,12 @@ The rate limiter is held in memory, so it applies per running function instance.
 │   ├── contact.test.mjs    unit tests (npm test)
 │   └── e2e/                browser tests: functional.py, a11y.py (optional, Python + Playwright)
 └── src/
-    ├── content.config.ts   schemas for research, projects, blog
+    ├── content.config.ts   schemas for research, projects
     ├── content/
     │   ├── research/*.md   one file per study  → /research/<file-name>/
     │   ├── projects/*.md   one file per project → /projects/<file-name>/
-    │   └── blog/*.md       one file per article → /blog/<file-name>/
     ├── data/               site.json, home.json, experience.json, skills.json,
-    │                       speaking.json, teaching.json, awards.json, resources.json
+    │                       speaking.json, teaching.json, awards.json
     ├── assets/photos/      photographs (optimised to AVIF/WebP at build time)
     ├── assets/legacy/      screenshots of earlier projects
     ├── illustrations/      hero, about and contact SVG scenes
@@ -94,11 +93,9 @@ The rate limiter is held in memory, so it applies per running function instance.
 | `/speaking` | Engagements by year and photo gallery |
 | `/teaching` | Programmes, community training and galleries |
 | `/awards` | Grants, affiliations, ambassador roles |
-| `/blog`, `/blog/[slug]` | Research Notes & Insights (search, categories, table of contents, maths, code) |
-| `/resources` | GitHub repositories (fetched at build time, with fallback), briefs, profiles |
 | `/contact` | Contact form; `/contact/thanks` after a no-JavaScript submission |
 | `/404` | Custom not-found page |
-| `/sitemap-index.xml`, `/robots.txt`, `/rss.xml` | Generated automatically |
+| `/sitemap-index.xml`, `/robots.txt` | Generated automatically |
 
 ---
 
@@ -152,18 +149,14 @@ Fields include `title`, `tagline`, `summary`, `categories` (Civic Tech, Health, 
 ### Experience — `src/data/experience.json`
 Each role has `title`, `organisation`, `group` (`current`, `previous`, `teaching`, `earlier`), `icon` (a [Lucide](https://lucide.dev/icons) name), `summary`, optional `start`/`end` and `featured` (homepage). Add dates only when they are confirmed.
 
-### Skills, talks, teaching, awards, resources
+### Skills, talks, teaching, awards
 - `skills.json`: `icon` is a [Simple Icons](https://simpleicons.org) slug, `lucide:<name>`, or `text:XYZ` for a lettered tile.
 - `speaking.json`: add `slides`, `recording` and `photo` (a file name from `src/assets/photos`) when available.
 - `teaching.json`: initiatives, community training with photos, and `resources.items` for notebooks and materials (that section appears once it has items).
 - `awards.json`: grants, affiliations and ambassador roles.
-- `resources.json`: GitHub user, fallback repositories and grouped links.
 
 ### Photos
 Add JPG/PNG files to `src/assets/photos/` and refer to them by file name without the extension. Astro creates responsive AVIF and WebP versions.
-
-### Blog posts — `src/content/blog/<slug>.md`
-Copy `post-template.md`, which demonstrates headings, code, maths, tables and references. Set `draft: false` to publish. Drafts appear in `npm run dev` only, or in a build run with `SHOW_DRAFTS=true`. Categories: Artificial Intelligence, Scientific Research, Climate Informatics, Public Health, Geospatial Intelligence, Civic Technology, Technical Tutorials, Responsible AI.
 
 ---
 

@@ -55,6 +55,22 @@
   to = "/speaking/"
   status = 301
 
+# ── Pages removed in 2026 → closest current page ─────────────────────────────
+[[redirects]]
+  from = "/blog/*"
+  to = "/research/"
+  status = 301
+
+[[redirects]]
+  from = "/resources/"
+  to = "/projects/"
+  status = 301
+
+[[redirects]]
+  from = "/rss.xml"
+  to = "/"
+  status = 301
+
 # ── Security and caching headers ─────────────────────────────────────────────
 [[headers]]
   for = "/*"

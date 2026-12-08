@@ -2,9 +2,9 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { photo } from '@/lib/photos';
-import nutritionVisual from '@/assets/research/child-malnutrition-ml.png';
-import shutdownVisual from '@/assets/research/internet-shutdowns-west-africa.png';
-import computeVisual from '@/assets/research/africa-ai-compute.png';
+import nutritionVisual from '@/assets/research/child-malnutrition-muac-katsina.jpg';
+import shutdownVisual from '@/assets/research/internet-shutdowns-west-africa-cover.jpg';
+import computeVisual from '@/assets/research/africa-ai-compute-build-2026.jpg';
 import geoaiVisual from '@/assets/research/ushafa-urban-growth.jpg';
 import speakingVisual from '@/assets/photos/speaking-nigeria-climate-innovation-center.jpg';
 import trainingVisual from '@/assets/photos/gender-justice-training-1.jpg';
@@ -20,6 +20,8 @@ interface Engagement {
   slides?: string;
   recording?: string;
   photo?: string;
+  photoAlt?: string;
+  photoPosition?: string;
 }
 
 interface Props { engagement: Engagement; compact?: boolean; delay?: number; }
@@ -33,11 +35,11 @@ const visualById = {
   'shebuild-ai-outreach': trainingVisual,
 } as const;
 const visual = e.photo ? photo(e.photo) : visualById[e.id as keyof typeof visualById] ?? speakingVisual;
-const alt = e.photo ? `Event material for ${e.event}` : `Visual representing ${e.topic} at ${e.event}`;
+const alt = e.photoAlt ?? (e.photo ? `Event material for ${e.event}` : `Visual representing ${e.topic} at ${e.event}`);
 ---
 <article class:list={['card talk-card reveal', compact && 'talk-card--compact', `reveal-delay-${delay}`]} id={compact ? undefined : e.id}>
   <div class="talk-card__photo">
-    <Picture src={visual} alt={alt} widths={[480, 800]} sizes="(max-width: 640px) 100vw, 600px" formats={['avif', 'webp']} />
+    <Picture src={visual} alt={alt} widths={[480, 800]} sizes="(max-width: 640px) 100vw, 600px" formats={['avif', 'webp']} style={e.photoPosition ? `object-position:${e.photoPosition}` : undefined} />
     <span class="talk-card__role">{e.role}</span>
   </div>
   <div class="talk-card__body">
